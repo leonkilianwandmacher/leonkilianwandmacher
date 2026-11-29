@@ -7,7 +7,7 @@
 
 <style>
 @font-face{font-family:"handschrift leon-kilian";src:url("handschrift leon-kilian.ttf")}
-@font-face{font-family:"schrift website";src:url("JosefinSans-Bold.ttf") format("truetype");font-weight:100;font-display:swap}
+@font-face{font-family:"schrift website";src:url("JosefinSans-Thin.ttf") format("truetype");font-weight:100;font-display:swap}
 @font-face{font-family:"bold font";src:url("fontbold.ttf")}
 
 :root{--blau:#0021ff;--papier:#f7f8f2;--linie:rgba(0,33,255,.28)}
@@ -29,8 +29,11 @@ a{color:var(--blau)}
 
 .intro{font-family:"handschrift leon-kilian";font-weight:normal;font-size:clamp(34px,7vw,80px);line-height:1.1;margin:0 0 26px;text-align:center;width:100%}
 .menu{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0}
-.menu h2{margin:0;font:inherit;font-size:14px;color:#f00;padding:7px 18px;border:1px solid #f00;border-radius:20px;cursor:pointer;background:transparent;transition:background .18s,color .18s}
-.menu h2:hover{background:#f00;color:var(--papier)}
+.menu h2{margin:0;font:inherit;font-size:14px;color:#F7A8D0;padding:7px 18px;border:1px solid #F7A8D0;border-radius:20px;cursor:pointer;background:transparent;transition:background .18s,color .18s}
+.menu h2:hover{background:#F7A8D0;color:var(--papier)}
+.insta{margin:22px 0 0;font-size:14px;color:#F7A8D0;text-align:center}
+.insta a{color:#F7A8D0;text-decoration:underline}
+.insta a:hover{opacity:.6}
 
 .overlay{position:fixed;inset:0;background:rgba(0,33,255,.15);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:50}
 .overlay.active{opacity:1;pointer-events:auto}
@@ -201,6 +204,7 @@ a{color:var(--blau)}
       <h2 data-popup="rooms-overlay">rooms</h2>
       <h2 data-popup="kontakt-overlay">kontakt</h2>
     </div>
+    <p class="insta">Instagram: <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener">@leeonkilian</a></p>
   </div>
 </div>
 
