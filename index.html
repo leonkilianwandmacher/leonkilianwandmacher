@@ -41,20 +41,20 @@ a{color:var(--blau)}
 .insta a{color:#F7A8D0;text-decoration:underline}
 .insta a:hover{opacity:.6}
 
-.overlay{position:fixed;inset:0;background:rgba(0,33,255,.15);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:50;overscroll-behavior:contain}
-.overlay.active{opacity:1;pointer-events:auto}
-.window{width:min(560px,88vw);max-height:80vh;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(0,33,255,.28) transparent;background:var(--papier);border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.3);transform:translateY(24px) scale(.94);transition:transform .28s cubic-bezier(.2,.9,.25,1.2),opacity .22s ease,width .28s ease,max-height .28s ease}
+.overlay{position:fixed;inset:0;background:rgba(0,33,255,.15);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility 0s linear .22s;z-index:50;overscroll-behavior:contain}
+.overlay.active{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease,visibility 0s}
+.window{width:min(560px,88vw);max-height:80vh;display:flex;flex-direction:column;overflow:hidden;background:var(--papier);border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.3);transform:translateY(24px) scale(.94);transition:transform .28s cubic-bezier(.2,.9,.25,1.2),opacity .22s ease,width .28s ease,max-height .28s ease}
 .overlay.active .window{transform:none}
 .window.maximized{width:min(1000px,96vw)!important;max-height:94vh!important}
 .window.minimizing{transform:translate(-42vw,42vh) scale(.05);opacity:0}
 #werke-overlay .window{width:min(980px,94vw);max-height:88vh}
 #ordner-detail-overlay .window{width:min(560px,92vw)}
-.titlebar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid rgba(0,33,255,.1);position:sticky;top:0;z-index:20}
+.titlebar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid rgba(0,33,255,.1);position:sticky;top:0;z-index:20}
 .dot{width:11px;height:11px;border-radius:50%;cursor:pointer;transition:opacity .15s}
 .dot:hover{opacity:.7}
 .dot.red{background:#ec6a5e}.dot.yellow{background:#f4bf4f}.dot.green{background:#61c454}
 .titlebar span{margin-left:8px;font-size:12px;opacity:.6}
-.window-body{padding:18px;min-width:0}
+.window-body{padding:18px;min-width:0;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(0,33,255,.28) transparent}
 .subtext{font-size:16px}
 #about-overlay .subtext{font-size:14px;line-height:1.5}
 
@@ -121,8 +121,6 @@ a{color:var(--blau)}
   min-height:420px;
   padding:14px 12px 12px;
   border-bottom:1px solid var(--linie);
-  content-visibility:auto;
-  contain-intrinsic-size:auto 420px;
 }
 .werke-paare .werk:nth-child(odd){border-right:1px solid var(--linie)}
 .werke-paare .bild{
@@ -193,7 +191,7 @@ a{color:var(--blau)}
   .werke-top .werk{flex-basis:84%}
   .werke-top .bild{aspect-ratio:0.92 / 1;padding:14px;border-radius:16px}
   .werke-paare{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
-  .werke-paare .werk{min-height:250px;padding:10px 8px;contain-intrinsic-size:auto 250px}
+  .werke-paare .werk{min-height:250px;padding:10px 8px}
   .werke-paare .bild{height:190px;padding:8px 0}
   .cap{font-size:9px;flex-direction:column;gap:0}
   .sub{font-size:8px}
@@ -204,7 +202,7 @@ a{color:var(--blau)}
 
 /* Weniger Bewegung, wenn im System so eingestellt */
 @media (prefers-reduced-motion:reduce){
-  .window,.werke-top{scroll-behavior:auto}
+  .window-body,.werke-top{scroll-behavior:auto}
   .window,.overlay{transition:none}
 }
 </style>
@@ -325,7 +323,7 @@ a{color:var(--blau)}
   <div class="window">
     <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>portfolio</span></div>
     <div class="window-body">
-      <iframe class="portfolio-frame" src="Portfolio Leeonkilian.pdf" title="portfolio"></iframe>
+      <iframe class="portfolio-frame" data-src="Portfolio Leeonkilian.pdf" title="portfolio"></iframe>
       <p class="portfolio-alt"><a href="Portfolio Leeonkilian.pdf" target="_blank" rel="noopener">portfolio als pdf öffnen</a></p>
     </div>
   </div>
@@ -348,11 +346,18 @@ function openPopupById(popupId) {
   if (!popup) return;
   document.getElementById("werk-preview").classList.remove("active");
   document.querySelectorAll(".overlay.active").forEach(o => o.classList.remove("active"));
+  popup.querySelectorAll("iframe[data-src]").forEach(f => {
+    f.src = f.dataset.src;
+    f.removeAttribute("data-src");
+  });
   popup.querySelectorAll(".window").forEach(w => {
-    w.style.scrollBehavior = "auto";
-    w.scrollTop = 0;
-    w.style.scrollBehavior = "";
     w.classList.remove("maximized", "minimizing");
+    const body = w.querySelector(".window-body");
+    if (body) {
+      body.style.scrollBehavior = "auto";
+      body.scrollTop = 0;
+      body.style.scrollBehavior = "";
+    }
   });
   void popup.offsetWidth;
   popup.classList.add("active");
@@ -481,12 +486,14 @@ folders.forEach(folder => {
     const el = document.createElement("div");
     el.className = "werk-item";
     el.textContent = folder.name;
-    el.addEventListener("mouseenter", () => { preview.src = folder.images[0]; preview.classList.add("active"); });
-    el.addEventListener("mousemove", e => {
-      preview.style.left = (e.clientX + 20) + "px";
-      preview.style.top = (e.clientY - 90) + "px";
-    });
-    el.addEventListener("mouseleave", () => preview.classList.remove("active"));
+    if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+      el.addEventListener("mouseenter", () => { preview.src = folder.images[0]; preview.classList.add("active"); });
+      el.addEventListener("mousemove", e => {
+        preview.style.left = (e.clientX + 20) + "px";
+        preview.style.top = (e.clientY - 90) + "px";
+      });
+      el.addEventListener("mouseleave", () => preview.classList.remove("active"));
+    }
     el.addEventListener("click", () => openFolder(folder, "rooms-overlay"));
     ziel.appendChild(el);
   });
