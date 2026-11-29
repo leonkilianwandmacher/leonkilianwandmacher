@@ -41,9 +41,9 @@ a{color:var(--blau)}
 .insta a{color:#F7A8D0;text-decoration:underline}
 .insta a:hover{opacity:.6}
 
-.overlay{position:fixed;inset:0;background:rgba(0,33,255,.15);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:50}
+.overlay{position:fixed;inset:0;background:rgba(0,33,255,.15);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:50;overscroll-behavior:contain}
 .overlay.active{opacity:1;pointer-events:auto}
-.window{width:min(560px,88vw);max-height:80vh;overflow-y:auto;background:var(--papier);border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.3);transform:translateY(24px) scale(.94);transition:transform .28s cubic-bezier(.2,.9,.25,1.2),opacity .22s ease,width .28s ease,max-height .28s ease}
+.window{width:min(560px,88vw);max-height:80vh;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(0,33,255,.28) transparent;background:var(--papier);border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.3);transform:translateY(24px) scale(.94);transition:transform .28s cubic-bezier(.2,.9,.25,1.2),opacity .22s ease,width .28s ease,max-height .28s ease}
 .overlay.active .window{transform:none}
 .window.maximized{width:min(1000px,96vw)!important;max-height:94vh!important}
 .window.minimizing{transform:translate(-42vw,42vh) scale(.05);opacity:0}
@@ -74,10 +74,11 @@ a{color:var(--blau)}
   overflow-x:auto;
   overflow-y:hidden;
   padding:2px 0 14px;
-  scroll-snap-type:x mandatory;
+  scroll-snap-type:x proximity;
   scroll-behavior:smooth;
   -webkit-overflow-scrolling:touch;
   overscroll-behavior-x:contain;
+  overscroll-behavior-y:auto;
   scrollbar-width:thin;
   scrollbar-color:rgba(0,33,255,.28) transparent;
 }
@@ -120,6 +121,8 @@ a{color:var(--blau)}
   min-height:420px;
   padding:14px 12px 12px;
   border-bottom:1px solid var(--linie);
+  content-visibility:auto;
+  contain-intrinsic-size:auto 420px;
 }
 .werke-paare .werk:nth-child(odd){border-right:1px solid var(--linie)}
 .werke-paare .bild{
@@ -190,13 +193,19 @@ a{color:var(--blau)}
   .werke-top .werk{flex-basis:84%}
   .werke-top .bild{aspect-ratio:0.92 / 1;padding:14px;border-radius:16px}
   .werke-paare{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
-  .werke-paare .werk{min-height:250px;padding:10px 8px}
+  .werke-paare .werk{min-height:250px;padding:10px 8px;contain-intrinsic-size:auto 250px}
   .werke-paare .bild{height:190px;padding:8px 0}
   .cap{font-size:9px;flex-direction:column;gap:0}
   .sub{font-size:8px}
   .carousel-arrow{width:26px;height:26px;font-size:13px}
   .image-grid img{padding:7px}
   .masse-wert{font-size:11px}
+}
+
+/* Weniger Bewegung, wenn im System so eingestellt */
+@media (prefers-reduced-motion:reduce){
+  .window,.werke-top{scroll-behavior:auto}
+  .window,.overlay{transition:none}
 }
 </style>
 </head>
@@ -340,7 +349,9 @@ function openPopupById(popupId) {
   document.getElementById("werk-preview").classList.remove("active");
   document.querySelectorAll(".overlay.active").forEach(o => o.classList.remove("active"));
   popup.querySelectorAll(".window").forEach(w => {
+    w.style.scrollBehavior = "auto";
     w.scrollTop = 0;
+    w.style.scrollBehavior = "";
     w.classList.remove("maximized", "minimizing");
   });
   void popup.offsetWidth;
@@ -442,7 +453,7 @@ function werkKarte(folder) {
   const cell = document.createElement("div");
   cell.className = "werk";
   cell.innerHTML = `
-    <div class="bild"><img src="${folder.images[0]}" alt="${folder.name}"></div>
+    <div class="bild"><img src="${folder.images[0]}" alt="${folder.name}" loading="lazy" decoding="async"></div>
     <div>
       <div class="cap"><span>${folder.name}</span><span>${folder.erstellt || ""}</span></div>
       <div class="sub">${folder.masse || ""}</div>
@@ -461,14 +472,6 @@ folders.forEach(folder => {
   werkeTop.appendChild(werkKarte(folder));
   werkePaare.appendChild(werkKarte(folder));
 });
-
-/* Mausrad/Trackpad im oberen Slider */
-werkeTop.addEventListener("wheel", event => {
-  if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-    event.preventDefault();
-    werkeTop.scrollBy({ left: event.deltaY, behavior: "smooth" });
-  }
-}, { passive: false });
 
 /* Rooms */
 (function () {
@@ -510,6 +513,7 @@ const imageCounter = document.getElementById("image-counter");
 function bildRendern() {
   imageGrid.innerHTML = "";
   const img = document.createElement("img");
+  img.decoding = "async";
   img.src = aktuellerOrdner.images[aktuellesBildIndex];
   img.alt = aktuellerOrdner.name;
   imageGrid.appendChild(img);
