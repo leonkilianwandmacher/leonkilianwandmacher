@@ -35,6 +35,7 @@ a{color:var(--blau)}
 .menu h2:nth-child(3){--farbe:#F2C9B3}
 .menu h2:nth-child(4){--farbe:#D3E3B5}
 .menu h2:nth-child(5){--farbe:#F0E19B}
+.menu h2:nth-child(6){--farbe:#D6C3DA}
 .menu h2:hover{background:var(--farbe);color:var(--blau)}
 .insta{margin:22px 0 0;font-size:14px;color:#F7A8D0;text-align:center}
 .insta a{color:#F7A8D0;text-decoration:underline}
@@ -169,6 +170,12 @@ a{color:var(--blau)}
 .kontakt-submit{display:block;margin:22px auto 4px;padding:10px 26px;border:1px solid var(--blau);border-radius:20px;background:var(--blau);color:#f4f2ef;font-family:"schrift website",sans-serif;cursor:pointer}
 .kontakt-alt{text-align:center;margin-top:18px;font-size:13px}
 
+/* Portfolio */
+#portfolio-overlay .window{width:min(980px,94vw);max-height:90vh}
+#portfolio-overlay .window-body{padding:0}
+.portfolio-frame{display:block;width:100%;height:78vh;border:0;background:#fff}
+.portfolio-alt{text-align:center;font-size:13px;margin:0;padding:12px}
+
 /* Responsive */
 @media (min-width:601px) and (max-width:900px){
   .werke-top .werk{flex-basis:calc((100% - 16px) / 2)}
@@ -208,6 +215,7 @@ a{color:var(--blau)}
       <h2 data-popup="kaufen-overlay">wie kaufe ich kunst</h2>
       <h2 data-popup="rooms-overlay">rooms</h2>
       <h2 data-popup="kontakt-overlay">kontakt</h2>
+      <h2 data-popup="portfolio-overlay">portfolio</h2>
     </div>
     <p class="insta">Instagram: <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener">@leeonkilian</a></p>
   </div>
@@ -299,6 +307,17 @@ a{color:var(--blau)}
         den preis der hier aufgelisteten bilder erfragen.
         entweder oldschool per mail oder newschool per DM.
       </p>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<div class="overlay" id="portfolio-overlay">
+  <div class="window">
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>portfolio</span></div>
+    <div class="window-body">
+      <iframe class="portfolio-frame" src="portfolio.pdf" title="portfolio"></iframe>
+      <p class="portfolio-alt"><a href="portfolio.pdf" target="_blank" rel="noopener">portfolio als pdf öffnen</a></p>
     </div>
   </div>
 </div>
