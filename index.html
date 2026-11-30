@@ -71,27 +71,24 @@ a{color:var(--blau)}
   right:14px;
   z-index:1;
   display:flex;
-  gap:2px;
+  gap:10px;
 }
 .lang-switch button{
-  width:34px;
-  height:34px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
   font:inherit;
   font-size:14px;
-  color:var(--blau);
-  background:none;
-  border:1.5px solid transparent;
-  border-radius:50%;
-  padding:0;
+  color:var(--farbe);
+  padding:7px 18px;
+  border:2px solid var(--farbe);
+  border-radius:20px;
+  background:transparent;
   cursor:pointer;
-  transition:opacity .18s,border-color .18s;
+  transition:background .18s,color .18s;
 }
-.lang-switch button:hover{opacity:.55}
-.lang-switch button.aktiv{border-color:var(--blau);cursor:default}
-.lang-switch button.aktiv:hover{opacity:1}
+.lang-switch button[data-lang="de"]{--farbe:#F0E19B}
+.lang-switch button[data-lang="en"]{--farbe:#D6C3DA}
+.lang-switch button:hover,
+.lang-switch button.aktiv{background:var(--farbe);color:var(--blau)}
+.lang-switch button.aktiv{cursor:default}
 
 .overlay{position:fixed;inset:0;background:rgba(0,33,255,.15);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility 0s linear .22s;z-index:50;overscroll-behavior:contain}
 .overlay.active{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease,visibility 0s}
@@ -278,6 +275,8 @@ a{color:var(--blau)}
     min-height:0;
   }
   .portfolio-alt{padding:10px;font-size:12px}
+  .lang-switch{gap:6px;right:10px}
+  .lang-switch button{padding:6px 14px}
 }
 
 /* Weniger Bewegung, wenn im System so eingestellt */
