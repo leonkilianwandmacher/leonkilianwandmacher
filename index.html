@@ -64,6 +64,35 @@ a{color:var(--blau)}
 }
 .menu-unten button:hover{opacity:.55}
 
+/* Sprachwechsel oben rechts */
+.lang-switch{
+  position:fixed;
+  top:max(14px,env(safe-area-inset-top));
+  right:14px;
+  z-index:1;
+  display:flex;
+  gap:2px;
+}
+.lang-switch button{
+  width:34px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font:inherit;
+  font-size:14px;
+  color:var(--blau);
+  background:none;
+  border:1.5px solid transparent;
+  border-radius:50%;
+  padding:0;
+  cursor:pointer;
+  transition:opacity .18s,border-color .18s;
+}
+.lang-switch button:hover{opacity:.55}
+.lang-switch button.aktiv{border-color:var(--blau);cursor:default}
+.lang-switch button.aktiv:hover{opacity:1}
+
 .overlay{position:fixed;inset:0;background:rgba(0,33,255,.15);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility 0s linear .22s;z-index:50;overscroll-behavior:contain}
 .overlay.active{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease,visibility 0s}
 .window{width:min(560px,88vw);max-height:80vh;display:flex;flex-direction:column;overflow:hidden;background:var(--papier);border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.3);transform:translateY(24px) scale(.94);transition:transform .28s cubic-bezier(.2,.9,.25,1.2),opacity .22s ease,width .28s ease,max-height .28s ease}
@@ -264,13 +293,18 @@ a{color:var(--blau)}
 
 <div class="bg-bild"></div>
 
+<div class="lang-switch" role="group" aria-label="language">
+  <button type="button" data-lang="de" class="aktiv" aria-pressed="true">de</button>
+  <button type="button" data-lang="en" aria-pressed="false">en</button>
+</div>
+
 <div class="page">
   <div class="panel">
     <h1 class="intro">leon kilian wandmacher</h1>
     <div class="menu">
-      <h2 data-popup="about-overlay">über mich</h2>
-      <h2 data-popup="werke-overlay">werke</h2>
-      <h2 data-popup="kaufen-overlay">wie kaufe ich kunst</h2>
+      <h2 data-popup="about-overlay" data-en="about me">über mich</h2>
+      <h2 data-popup="werke-overlay" data-en="works">werke</h2>
+      <h2 data-popup="kaufen-overlay" data-en="how to buy art">wie kaufe ich kunst</h2>
       <h2 data-popup="rooms-overlay">rooms</h2>
     </div>
     <p class="insta">Instagram: <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener">@leeonkilian</a></p>
@@ -279,16 +313,16 @@ a{color:var(--blau)}
 
 <!-- KONTAKT + PORTFOLIO UNTEN MITTIG -->
 <div class="menu-unten">
-  <button type="button" data-popup="kontakt-overlay">kontakt</button>
+  <button type="button" data-popup="kontakt-overlay" data-en="contact">kontakt</button>
   <button type="button" data-popup="portfolio-overlay">portfolio</button>
 </div>
 
 <!-- ÜBER MICH -->
 <div class="overlay" id="about-overlay">
   <div class="window">
-    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>über mich</span></div>
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span data-en="about me">über mich</span></div>
     <div class="window-body">
-      <p class="subtext">
+      <p class="subtext" data-en="i'm leon-kilian, a 25 year old creative, young rascal who grew up by the baltic sea, who got lost between school stress, the dream of becoming a successful footballer and growing up, and in the process forgot the ideal of the cheeky little rascal with sand in his hair, that scatterbrained boy he once was, at least until now. through art and everything that comes with it, sketches in books, phrases in the notes app, colors of nature and the sound of the sea, i now only lose myself on canvases, process old stories, paint them anew the way i like them, paint myself anew, paint you.">
         Ich bin Leon-Kilian, ein 25 jähriger kreativer,
         junger Rabauke, aufgewachsen an der Ostsee,
         der sich zwischen Schulstress, dem Traum vom
@@ -311,7 +345,7 @@ a{color:var(--blau)}
 <!-- WERKE -->
 <div class="overlay" id="werke-overlay">
   <div class="window">
-    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>werke</span></div>
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span data-en="works">werke</span></div>
     <div class="window-body">
       <img class="werke-banner" src="Hintergrundwerke.png" alt="making aesthetic out of not doing well" width="2560" height="1060">
       <div class="werke-top" id="werke-top"></div>
@@ -332,9 +366,9 @@ a{color:var(--blau)}
       </div>
       <div class="image-counter" id="image-counter"></div>
       <div class="masse-wrap" id="masse-wrap">
-        <div class="masse-card" id="masse-card"><span class="masse-label">maße</span><span class="masse-wert" id="masse-wert"></span></div>
+        <div class="masse-card" id="masse-card"><span class="masse-label" data-en="size">maße</span><span class="masse-wert" id="masse-wert"></span></div>
         <div class="masse-card" id="material-card"><span class="masse-label">material</span><span class="masse-wert" id="material-wert"></span></div>
-        <div class="masse-card" id="erstellt-card"><span class="masse-label">erstellt</span><span class="masse-wert" id="erstellt-wert"></span></div>
+        <div class="masse-card" id="erstellt-card"><span class="masse-label" data-en="created">erstellt</span><span class="masse-wert" id="erstellt-wert"></span></div>
       </div>
     </div>
   </div>
@@ -343,7 +377,7 @@ a{color:var(--blau)}
 <!-- KONTAKT -->
 <div class="overlay" id="kontakt-overlay">
   <div class="window">
-    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>kontakt</span></div>
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span data-en="contact">kontakt</span></div>
     <div class="window-body">
       <div class="kontakt-card">
         <h3>get in touch!</h3>
@@ -351,9 +385,9 @@ a{color:var(--blau)}
           <div class="kontakt-field"><label for="kontakt-name">name</label><input type="text" id="kontakt-name" required></div>
           <div class="kontakt-field"><label for="kontakt-email">email</label><input type="email" id="kontakt-email" required></div>
           <div class="kontakt-field"><label for="kontakt-message">message</label><textarea id="kontakt-message" rows="3" required></textarea></div>
-          <button type="submit" class="kontakt-submit">senden</button>
+          <button type="submit" class="kontakt-submit" data-en="send">senden</button>
         </form>
-        <p class="kontakt-alt">oder DM &lt;3 <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener">instagram</a></p>
+        <p class="kontakt-alt"><span data-en="or dm">oder DM</span> &lt;3 <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener">instagram</a></p>
       </div>
     </div>
   </div>
@@ -362,20 +396,20 @@ a{color:var(--blau)}
 <!-- WIE KAUFE ICH KUNST -->
 <div class="overlay" id="kaufen-overlay">
   <div class="window">
-    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>wie kaufe ich kunst</span></div>
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span data-en="how to buy art">wie kaufe ich kunst</span></div>
     <div class="window-body">
-      <p class="subtext">
+      <p class="subtext" data-en="you can ask for all prices old school by mail or easily by dm :).">
         alle preise kannst du oldschool per mail oder easy per DM erfragen :).
       </p>
 
       <div class="auftrag-feld">
-        <h3>i do auftragsarbeiten</h3>
-        <p>
-          dir schwebt was vor, was ich bisher nicht umgesetzt habe ein geschenk, eine kombination ? whatever - lets talk <3
+        <h3 data-en="i do commissions">i do auftragsarbeiten</h3>
+        <p data-en="you have something in mind that i haven't done yet, a gift, a combination ? whatever - let's talk &lt;3">
+          dir schwebt was vor, was ich bisher nicht umgesetzt habe ein geschenk, eine kombination ? whatever - lets talk &lt;3
         </p>
         <div class="auftrag-links">
-          <a href="mailto:leonkilianwandmacher@gmail.com?subject=auftragsarbeit">per mail</a>
-          <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener">per DM</a>
+          <a href="mailto:leonkilianwandmacher@gmail.com?subject=auftragsarbeit" data-en="by mail">per mail</a>
+          <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener" data-en="by dm">per DM</a>
         </div>
       </div>
     </div>
@@ -388,7 +422,7 @@ a{color:var(--blau)}
     <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>portfolio</span></div>
     <div class="window-body">
       <iframe class="portfolio-frame" data-src="Portfolio Leeonkilian.pdf" title="portfolio"></iframe>
-      <p class="portfolio-alt"><a href="Portfolio Leeonkilian.pdf" target="_blank" rel="noopener">portfolio als pdf öffnen</a></p>
+      <p class="portfolio-alt"><a href="Portfolio Leeonkilian.pdf" target="_blank" rel="noopener" data-en="open portfolio as pdf">portfolio als pdf öffnen</a></p>
     </div>
   </div>
 </div>
@@ -403,6 +437,22 @@ a{color:var(--blau)}
 
 <script>
 let herkunftsOverlayId = null;
+
+/* Sprache */
+let sprache = "de";
+try { if (localStorage.getItem("sprache") === "en") sprache = "en"; } catch (e) {}
+
+function nameAnzeige(f) {
+  return sprache === "en" && f.en ? f.en : f.name;
+}
+function matAnzeige(m) {
+  if (!m || sprache !== "en") return m || "";
+  return m.replace("acryl, chalk auf leinwand", "acrylic, chalk on canvas")
+          .replace("acryl auf leinwand", "acrylic on canvas");
+}
+function beschrAnzeige(b) {
+  return sprache === "en" && b === "verkauft" ? "sold" : b;
+}
 
 /* Popup-System */
 function openPopupById(popupId) {
@@ -496,23 +546,23 @@ const folders = [
     images: ["1millionen minuten.png"] },
   { name: "du bist so rosa", masse: "90 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2026",
     images: ["rosa.png"] },
-  { name: "dackel (auftragsarbeit)", masse: "90 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2026", beschreibung: "verkauft",
+  { name: "dackel (auftragsarbeit)", en: "dackel (commission)", masse: "90 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2026", beschreibung: "verkauft",
     images: ["dackel.png"] },
-  { name: "loser abc (bilderrahmen)", masse: "60x80 cm", material: "acryl, chalk auf leinwand", erstellt: "2026", beschreibung: "verkauft",
+  { name: "loser abc (bilderrahmen)", en: "loser abc (picture frame)", masse: "60x80 cm", material: "acryl, chalk auf leinwand", erstellt: "2026", beschreibung: "verkauft",
     images: ["bilderrahmen.png"] },
   { name: "happy birthday lea", masse: "140x 180 cm", material: "acryl, chalk auf leinwand", erstellt: "2026", beschreibung: "verkauft",
     images: ["lea.png"] }
 ];
 
 const roomFolders = [
-  { name: "Raum eins", images: ["Raum1.JPG", "Raum1.1.JPG"] },
-  { name: "Raum zwei", images: ["Raum2.JPG"] },
-  { name: "Raum drei", images: ["Raum3.jpg"] },
-  { name: "Raum vier", images: ["Raum4.JPG", "Raum4.1.JPG"] },
-  { name: "Raum fuenf", images: ["Raum5.JPG"] },
-  { name: "Raum sechs", images: ["Bildflur2.jpg", "Bildflur.jpg", "Bildflur1.jpg"] },
-  { name: "Raum sieben", images: ["Raum7.jpg"] },
-  { name: "Raum acht", images: ["IMG_2808.jpg"] }
+  { name: "Raum eins", en: "room one", images: ["Raum1.JPG", "Raum1.1.JPG"] },
+  { name: "Raum zwei", en: "room two", images: ["Raum2.JPG"] },
+  { name: "Raum drei", en: "room three", images: ["Raum3.jpg"] },
+  { name: "Raum vier", en: "room four", images: ["Raum4.JPG", "Raum4.1.JPG"] },
+  { name: "Raum fuenf", en: "room five", images: ["Raum5.JPG"] },
+  { name: "Raum sechs", en: "room six", images: ["Bildflur2.jpg", "Bildflur.jpg", "Bildflur1.jpg"] },
+  { name: "Raum sieben", en: "room seven", images: ["Raum7.jpg"] },
+  { name: "Raum acht", en: "room eight", images: ["IMG_2808.jpg"] }
 ];
 
 const ordnerOverlay = document.getElementById("ordner-detail-overlay");
@@ -523,12 +573,12 @@ function werkKarte(folder) {
   const cell = document.createElement("div");
   cell.className = "werk";
   cell.innerHTML = `
-    <div class="bild"><img src="${folder.images[0]}" alt="${folder.name}" loading="lazy" decoding="async"></div>
+    <div class="bild"><img src="${folder.images[0]}" alt="${nameAnzeige(folder)}" loading="lazy" decoding="async"></div>
     <div>
-      <div class="cap"><span>${folder.name}</span><span>${folder.erstellt || ""}</span></div>
+      <div class="cap"><span>${nameAnzeige(folder)}</span><span>${folder.erstellt || ""}</span></div>
       <div class="sub">${folder.masse || ""}</div>
-      <div class="sub">${folder.material || ""}</div>
-      ${folder.beschreibung ? `<div class="sub verkauft">${folder.beschreibung}</div>` : ""}
+      <div class="sub">${matAnzeige(folder.material)}</div>
+      ${folder.beschreibung ? `<div class="sub verkauft">${beschrAnzeige(folder.beschreibung)}</div>` : ""}
     </div>`;
   cell.addEventListener("click", () => openFolder(folder, "werke-overlay"));
   return cell;
@@ -562,13 +612,14 @@ window.addEventListener("load", () => {
 });
 
 /* Rooms */
-(function () {
+function roomsBauen() {
   const preview = document.getElementById("werk-preview");
   const ziel = document.getElementById("rooms-desktop");
+  ziel.innerHTML = "";
   roomFolders.forEach(folder => {
     const el = document.createElement("div");
     el.className = "werk-item";
-    el.textContent = folder.name;
+    el.textContent = nameAnzeige(folder);
     if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
       el.addEventListener("mouseenter", () => { preview.src = folder.images[0]; preview.classList.add("active"); });
       el.addEventListener("mousemove", e => {
@@ -579,7 +630,8 @@ window.addEventListener("load", () => {
     el.addEventListener("click", () => openFolder(folder, "rooms-overlay"));
     ziel.appendChild(el);
   });
-})();
+}
+roomsBauen();
 
 /* Kontaktformular */
 document.getElementById("kontakt-form").addEventListener("submit", event => {
@@ -604,7 +656,7 @@ function bildRendern() {
   const img = document.createElement("img");
   img.decoding = "async";
   img.src = aktuellerOrdner.images[aktuellesBildIndex];
-  img.alt = aktuellerOrdner.name;
+  img.alt = nameAnzeige(aktuellerOrdner);
   imageGrid.appendChild(img);
   const naechstes = aktuellerOrdner.images[aktuellesBildIndex + 1];
   if (naechstes) new Image().src = naechstes;
@@ -630,14 +682,14 @@ bildNextBtn.addEventListener("click", () => {
 });
 
 function openFolder(folder, herkunftId) {
-  windowTitle.textContent = folder.name;
+  windowTitle.textContent = nameAnzeige(folder);
   aktuellerOrdner = folder;
   aktuellesBildIndex = 0;
   bildRendern();
 
   const felder = [
     { wert: "masse-wert", card: "masse-card", daten: folder.masse },
-    { wert: "material-wert", card: "material-card", daten: folder.material },
+    { wert: "material-wert", card: "material-card", daten: matAnzeige(folder.material) },
     { wert: "erstellt-wert", card: "erstellt-card", daten: folder.erstellt }
   ];
 
@@ -722,6 +774,46 @@ document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   document.querySelectorAll(".overlay.active").forEach(schliesse);
 });
+
+/* Sprachwechsel */
+const langBtns = document.querySelectorAll(".lang-switch button");
+
+function textUebersetzen() {
+  document.documentElement.lang = sprache;
+  document.querySelectorAll("[data-en]").forEach(el => {
+    if (el.dataset.de === undefined) el.dataset.de = el.innerHTML;
+    el.innerHTML = sprache === "en" ? el.dataset.en : el.dataset.de;
+  });
+  langBtns.forEach(b => {
+    const aktiv = b.dataset.lang === sprache;
+    b.classList.toggle("aktiv", aktiv);
+    b.setAttribute("aria-pressed", aktiv);
+  });
+}
+
+function detailAktualisieren() {
+  if (!aktuellerOrdner) return;
+  windowTitle.textContent = nameAnzeige(aktuellerOrdner);
+  document.getElementById("material-wert").textContent = matAnzeige(aktuellerOrdner.material);
+  const img = imageGrid.querySelector("img");
+  if (img) img.alt = nameAnzeige(aktuellerOrdner);
+}
+
+function spracheWechseln(neu) {
+  if (neu === sprache) return;
+  sprache = neu;
+  try { localStorage.setItem("sprache", sprache); } catch (e) {}
+  textUebersetzen();
+  werkeGebaut = false;
+  werkeTop.innerHTML = "";
+  werkePaare.innerHTML = "";
+  werkeBauen();
+  roomsBauen();
+  detailAktualisieren();
+}
+langBtns.forEach(b => b.addEventListener("click", () => spracheWechseln(b.dataset.lang)));
+
+textUebersetzen();
 
 if (location.hash) ausHash();
 </script>
