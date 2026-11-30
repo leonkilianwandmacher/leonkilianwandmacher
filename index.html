@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>leon-kilian</title>
 <link rel="preload" as="image" href="hintergrund.png" fetchpriority="high">
 <link rel="preload" as="font" type="font/ttf" href="handschrift%20leon-kilian.ttf" crossorigin>
@@ -37,12 +37,32 @@ a{color:var(--blau)}
 .menu h2:nth-child(2){--farbe:#F0C3D8}
 .menu h2:nth-child(3){--farbe:#F2C9B3}
 .menu h2:nth-child(4){--farbe:#D3E3B5}
-.menu h2:nth-child(5){--farbe:#F0E19B}
-.menu h2:nth-child(6){--farbe:#D6C3DA}
 .menu h2:hover{background:var(--farbe);color:var(--blau)}
 .insta{margin:22px 0 0;font-size:14px;color:#F7A8D0;text-align:center}
 .insta a{color:#F7A8D0;text-decoration:underline}
 .insta a:hover{opacity:.6}
+
+/* Kontakt + Portfolio unten mittig */
+.menu-unten{
+  position:fixed;
+  left:0;right:0;
+  bottom:max(18px,env(safe-area-inset-bottom));
+  display:flex;
+  justify-content:center;
+  gap:28px;
+  z-index:1;
+}
+.menu-unten button{
+  font:inherit;
+  font-size:14px;
+  color:var(--blau);
+  background:none;
+  border:0;
+  padding:8px 6px;
+  cursor:pointer;
+  transition:opacity .18s;
+}
+.menu-unten button:hover{opacity:.55}
 
 .overlay{position:fixed;inset:0;background:rgba(0,33,255,.15);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility 0s linear .22s;z-index:50;overscroll-behavior:contain}
 .overlay.active{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease,visibility 0s}
@@ -60,6 +80,13 @@ a{color:var(--blau)}
 .window-body{padding:18px;min-width:0;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(0,33,255,.28) transparent}
 .subtext{font-size:16px}
 #about-overlay .subtext{font-size:14px;line-height:1.5}
+
+/* Wie kaufe ich kunst */
+#kaufen-overlay .subtext{margin:0}
+.auftrag-feld{margin-top:22px;padding-top:18px;border-top:1px solid var(--linie)}
+.auftrag-feld h3{font-family:"handschrift leon-kilian";font-weight:normal;font-size:26px;line-height:1.1;margin:0 0 10px}
+.auftrag-feld p{margin:0;font-size:14px;line-height:1.5}
+.auftrag-links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
 
 /* Werke */
 .werke-banner{display:block;width:100%;height:auto;aspect-ratio:2560/1060;object-fit:cover;margin-bottom:22px}
@@ -201,6 +228,27 @@ a{color:var(--blau)}
   .carousel-arrow{width:26px;height:26px;font-size:13px}
   .image-grid img{padding:7px}
   .masse-wert{font-size:11px}
+
+  /* Portfolio füllt auf dem Handy fast den ganzen Bildschirm */
+  #portfolio-overlay .window{
+    width:96vw;
+    max-width:96vw;
+    height:calc(100vh - 20px);
+    height:calc(100dvh - 20px);
+    max-height:calc(100dvh - 20px);
+  }
+  #portfolio-overlay .window-body{
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    padding:0;
+  }
+  .portfolio-frame{
+    flex:1 1 auto;
+    height:auto;
+    min-height:0;
+  }
+  .portfolio-alt{padding:10px;font-size:12px}
 }
 
 /* Weniger Bewegung, wenn im System so eingestellt */
@@ -224,11 +272,15 @@ a{color:var(--blau)}
       <h2 data-popup="werke-overlay">werke</h2>
       <h2 data-popup="kaufen-overlay">wie kaufe ich kunst</h2>
       <h2 data-popup="rooms-overlay">rooms</h2>
-      <h2 data-popup="kontakt-overlay">kontakt</h2>
-      <h2 data-popup="portfolio-overlay">portfolio</h2>
     </div>
     <p class="insta">Instagram: <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener">@leeonkilian</a></p>
   </div>
+</div>
+
+<!-- KONTAKT + PORTFOLIO UNTEN MITTIG -->
+<div class="menu-unten">
+  <button type="button" data-popup="kontakt-overlay">kontakt</button>
+  <button type="button" data-popup="portfolio-overlay">portfolio</button>
 </div>
 
 <!-- ÜBER MICH -->
@@ -317,6 +369,18 @@ a{color:var(--blau)}
         den preis der hier aufgelisteten bilder erfragen.
         entweder oldschool per mail oder newschool per DM.
       </p>
+
+      <div class="auftrag-feld">
+        <h3>i do auftragsarbeiten</h3>
+        <p>
+          du hast ein motiv, eine idee oder ein geschenk im kopf?
+          schreib mir, dann malen wir es zusammen auf leinwand.
+        </p>
+        <div class="auftrag-links">
+          <a href="mailto:leonkilianwandmacher@gmail.com?subject=auftragsarbeit">per mail</a>
+          <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener">per DM</a>
+        </div>
+      </div>
     </div>
   </div>
 </div>
