@@ -344,7 +344,6 @@ a{color:var(--blau)}
 .titlebar span{display:none}
 .overlay .window-body,#werke-overlay .window-body{padding:24px max(22px,calc((100% - 640px)/2)) 64px!important;line-height:2;letter-spacing:.05em}
 #portfolio-overlay .window-body{padding:0!important}
-.overlay:not(#portfolio-overlay) .window-body::before{content:"leon kilian wandmacher";display:block;font-family:"handschrift leon-kilian";font-size:clamp(30px,5vw,46px);line-height:1.2;letter-spacing:0;text-align:center;margin:0 0 40px}
 .window-body .subtext,#about-overlay .subtext,.com-text,.auftrag-feld p{font-size:15px;line-height:2.2;margin:0 0 32px}
 #about-overlay .subtext{max-width:none;padding:0;margin:32px 0 0}
 #about-overlay .about-video{width:100%;max-width:none;margin:0;border-radius:0}
@@ -354,6 +353,15 @@ a{color:var(--blau)}
 #kontakt-overlay .window-body{background-color:#fff!important;background-image:none!important}
 .kontakt-card{background:none;box-shadow:none;padding:0}
 #commissions-form{border:0}
+
+/* Kopfzeile auf jeder Seite */
+.kopf{flex:0 0 auto;text-align:center;padding:0 12px;margin:0 0 40px}
+.kopf button{font:inherit;color:var(--blau);background:none;border:0;cursor:pointer;padding:0}
+.kopf .kopf-name{display:block;margin:0 auto 14px;font-family:"handschrift leon-kilian";font-size:clamp(30px,5vw,46px);letter-spacing:0}
+.kopf nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;font-size:14px}
+.kopf nav button:not(:last-child)::after{content:"/";display:inline-block;padding:0 12px;opacity:.5}
+.kopf nav button.hier span{border-bottom:1.5px solid var(--blau);padding-bottom:3px}
+#portfolio-overlay .kopf{margin:12px 0 16px}
 </style>
 </head>
 
@@ -966,6 +974,29 @@ if (location.hash) ausHash();
     if (fenster.classList.contains("active")) video.play().catch(() => {});
     else video.pause();
   }).observe(fenster, {attributes:true, attributeFilter:["class"]});
+})();
+</script>
+<script>
+/* Kopfzeile: Name + Navigation in jedem Reiter */
+(function(){
+  const punkte = [["about","über mich","about me"],["werke","werke","works"],["kaufen","wie kaufe ich kunst","how to buy art"],["rooms","rooms"],["commissions","commissions"],["kontakt","kontakt","contact"],["portfolio","portfolio"]];
+  document.querySelectorAll(".overlay").forEach(overlay => {
+    const kopf = document.createElement("div");
+    kopf.className = "kopf";
+    kopf.innerHTML = '<button type="button" class="kopf-name">leon kilian wandmacher</button><nav>' +
+      punkte.map(([id, de, en]) => `<button type="button" data-ziel="${id}"${overlay.id === id + "-overlay" ? ' class="hier"' : ""}><span${en ? ` data-en="${en}"` : ""}>${de}</span></button>`).join("") + '</nav>';
+    overlay.querySelector(".window-body").prepend(kopf);
+    kopf.querySelector(".kopf-name").addEventListener("click", () => {
+      overlay.classList.remove("active");
+      adresseSetzen("");
+    });
+    kopf.querySelectorAll("[data-ziel]").forEach(b => b.addEventListener("click", () => {
+      herkunftsOverlayId = null;
+      openPopupById(b.dataset.ziel + "-overlay");
+      adresseSetzen("#" + b.dataset.ziel);
+    }));
+  });
+  textUebersetzen();
 })();
 </script>
 </body>
