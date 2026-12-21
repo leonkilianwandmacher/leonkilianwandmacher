@@ -325,51 +325,6 @@ a{color:var(--blau)}
 #about-overlay .about-video{width:100%;height:auto;max-height:none;margin:0 0 22px;border-radius:10px}
 
 
-@media (min-width:900px){
-  #about-overlay .window-body,
-  #kaufen-overlay .window-body,
-  #rooms-overlay .window-body,
-  #commissions-overlay .window-body,
-  #ordner-detail-overlay .window-body{
-    position:relative;
-    isolation:isolate;
-    background-image:none;
-  }
-
-  #about-overlay .window-body::before,
-  #about-overlay .window-body::after,
-  #kaufen-overlay .window-body::before,
-  #kaufen-overlay .window-body::after,
-  #rooms-overlay .window-body::before,
-  #rooms-overlay .window-body::after,
-  #commissions-overlay .window-body::before,
-  #commissions-overlay .window-body::after,
-  #ordner-detail-overlay .window-body::before,
-  #ordner-detail-overlay .window-body::after{
-    content:"";
-    position:absolute;
-    top:0;
-    bottom:0;
-    width:max(0px,calc((100% - 680px)/2));
-    background-repeat:repeat-y;
-    background-position:top center;
-    background-size:100% auto;
-    pointer-events:none;
-    z-index:0;
-  }
-
-
-  #about-overlay .window-body > *,
-  #kaufen-overlay .window-body > *,
-  #rooms-overlay .window-body > *,
-  #commissions-overlay .window-body > *,
-  #ordner-detail-overlay .window-body > *{
-    position:relative;
-    z-index:1;
-  }
-}
-}
-
 /* Ruhiges Layout: eine mittige Spalte */
 .overlay .window,.overlay .titlebar{background:#fff}
 .titlebar{border-bottom:0}
