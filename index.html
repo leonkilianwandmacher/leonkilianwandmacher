@@ -324,18 +324,71 @@ a{color:var(--blau)}
 /* Video oben, so breit wie der Text */
 #about-overlay .about-video{width:100%;height:auto;max-height:none;margin:0 0 22px;border-radius:10px}
 
-/* Doodles links und rechts (nur auf breiten Bildschirmen) */
+/* Doodles links und rechts – weich in den Textbereich überblendet */
 @media (min-width:900px){
   #about-overlay .window-body,
   #kaufen-overlay .window-body,
   #rooms-overlay .window-body,
   #commissions-overlay .window-body,
   #ordner-detail-overlay .window-body{
-    background-image:url("doodle-links.png"),url("doodle-rechts.png");
-    background-position:left top,right top;
-    background-repeat:repeat-y;
-    background-size:calc((100% - 680px)/2) auto;
+    position:relative;
+    isolation:isolate;
+    background-image:none;
   }
+
+  #about-overlay .window-body::before,
+  #about-overlay .window-body::after,
+  #kaufen-overlay .window-body::before,
+  #kaufen-overlay .window-body::after,
+  #rooms-overlay .window-body::before,
+  #rooms-overlay .window-body::after,
+  #commissions-overlay .window-body::before,
+  #commissions-overlay .window-body::after,
+  #ordner-detail-overlay .window-body::before,
+  #ordner-detail-overlay .window-body::after{
+    content:"";
+    position:absolute;
+    top:0;
+    bottom:0;
+    width:max(0px,calc((100% - 680px)/2));
+    background-repeat:repeat-y;
+    background-position:top center;
+    background-size:100% auto;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  #about-overlay .window-body::before,
+  #kaufen-overlay .window-body::before,
+  #rooms-overlay .window-body::before,
+  #commissions-overlay .window-body::before,
+  #ordner-detail-overlay .window-body::before{
+    left:0;
+    background-image:url("doodle-links.png");
+    -webkit-mask-image:linear-gradient(to right,#000 0%,#000 55%,transparent 100%);
+    mask-image:linear-gradient(to right,#000 0%,#000 55%,transparent 100%);
+  }
+
+  #about-overlay .window-body::after,
+  #kaufen-overlay .window-body::after,
+  #rooms-overlay .window-body::after,
+  #commissions-overlay .window-body::after,
+  #ordner-detail-overlay .window-body::after{
+    right:0;
+    background-image:url("doodle-rechts.png");
+    -webkit-mask-image:linear-gradient(to left,#000 0%,#000 55%,transparent 100%);
+    mask-image:linear-gradient(to left,#000 0%,#000 55%,transparent 100%);
+  }
+
+  #about-overlay .window-body > *,
+  #kaufen-overlay .window-body > *,
+  #rooms-overlay .window-body > *,
+  #commissions-overlay .window-body > *,
+  #ordner-detail-overlay .window-body > *{
+    position:relative;
+    z-index:1;
+  }
+}
 }
 
 /* Ruhiges Layout: eine mittige Spalte */
