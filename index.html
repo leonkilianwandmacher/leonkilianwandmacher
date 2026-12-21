@@ -323,6 +323,20 @@ a{color:var(--blau)}
 
 /* Video oben, so breit wie der Text */
 #about-overlay .about-video{width:100%;height:auto;max-height:none;margin:0 0 22px;border-radius:10px}
+
+/* Doodles links und rechts (nur auf breiten Bildschirmen) */
+@media (min-width:900px){
+  #about-overlay .window-body,
+  #kaufen-overlay .window-body,
+  #rooms-overlay .window-body,
+  #commissions-overlay .window-body,
+  #ordner-detail-overlay .window-body{
+    background-image:url("doodle-links.png"),url("doodle-rechts.png");
+    background-position:left top,right top;
+    background-repeat:repeat-y;
+    background-size:calc((100% - 600px)/2) auto;
+  }
+}
 </style>
 </head>
 
@@ -361,7 +375,7 @@ a{color:var(--blau)}
   <div class="window">
     <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span data-en="about me">über mich</span></div>
     <div class="window-body">
-      <video class="video.MP4" src="video.MP4" controls playsinline preload="metadata"></video>
+      <video class="about-video" src="video.MP4" autoplay muted loop controls playsinline preload="auto"></video>
       <p class="subtext" data-en="i'm leon-kilian, a 25 year old creative, young rascal who grew up by the baltic sea, who got lost between school stress, the dream of becoming a successful footballer and growing up, and in the process forgot the ideal of the cheeky little rascal with sand in his hair, that scatterbrained boy he once was, at least until now. through art and everything that comes with it, sketches in books, phrases in the notes app, colors of nature and the sound of the sea, i now only lose myself on canvases, process old stories, paint them anew the way i like them, paint myself anew, paint you.">
         Ich bin Leon-Kilian, ein 25 jähriger kreativer,
         junger Rabauke, aufgewachsen an der Ostsee,
@@ -927,12 +941,13 @@ if (location.hash) ausHash();
 </script>
 
 <script>
-/* Video stoppt, wenn "über mich" geschlossen wird */
+/* Video läuft, solange "über mich" offen ist */
 (function(){
   const fenster = document.getElementById("about-overlay");
   const video = fenster.querySelector("video");
   new MutationObserver(() => {
-    if (!fenster.classList.contains("active")) video.pause();
+    if (fenster.classList.contains("active")) video.play().catch(() => {});
+    else video.pause();
   }).observe(fenster, {attributes:true, attributeFilter:["class"]});
 })();
 </script>
