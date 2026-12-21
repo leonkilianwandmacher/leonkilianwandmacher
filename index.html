@@ -365,6 +365,1047 @@ a{color:var(--blau)}
 #portfolio-overlay .window-body{overflow-y:auto}
 #portfolio-overlay .portfolio-frame{flex:0 0 auto;height:75vh}
 #portfolio-overlay .fuss{padding-bottom:64px}
+
+/* Weicher Reiterwechsel: Fenster steht sofort, nur der Inhalt blendet ein */
+.overlay,.overlay.active{transition:none!important}
+.overlay .window:not(.minimizing){transform:none!important;transition:none!important}
+.overlay.active .window-body{animation:einblenden .3s ease both}
+@keyframes einblenden{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.overlay.active .window-body{animation:none}}
+</style>
+</head>
+
+<body>
+<img class="werk-preview" id="werk-preview" alt="">
+
+<div class="bg-bild"></div>
+
+<div class="lang-switch" role="group" aria-label="language">
+  <button type="button" data-lang="de" class="aktiv" aria-pressed="true">de</button>
+  <button type="button" data-lang="en" aria-pressed="false">en</button>
+</div>
+
+<div class="page">
+  <div class="panel">
+    <h1 class="intro">leon kilian wandmacher</h1>
+    <div class="menu">
+      <h2 data-popup="about-overlay" data-en="about me">über mich</h2>
+      <h2 data-popup="werke-overlay" data-en="works">werke</h2>
+      <h2 data-popup="kaufen-overlay" data-en="how to buy art">wie kaufe ich kunst</h2>
+      <h2 data-popup="rooms-overlay">rooms</h2>
+      <h2 data-popup="commissions-overlay">commissions</h2>
+    </div>
+    <p class="insta">Instagram: <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener">@leeonkilian</a></p>
+  </div>
+</div>
+
+<!-- KONTAKT + PORTFOLIO UNTEN MITTIG -->
+<div class="menu-unten">
+  <button type="button" data-popup="kontakt-overlay" data-en="contact">kontakt</button>
+  <button type="button" data-popup="portfolio-overlay">portfolio</button>
+</div>
+
+<!-- ÜBER MICH -->
+<div class="overlay" id="about-overlay">
+  <div class="window">
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span data-en="about me">über mich</span></div>
+    <div class="window-body">
+      <video class="about-video" src="video.MP4" autoplay muted loop controls playsinline preload="auto"></video>
+      <p class="subtext" data-en="i'm leon-kilian, a 25 year old creative, young rascal who grew up by the baltic sea, who got lost between school stress, the dream of becoming a successful footballer and growing up, and in the process forgot the ideal of the cheeky little rascal with sand in his hair, that scatterbrained boy he once was, at least until now. through art and everything that comes with it, sketches in books, phrases in the notes app, colors of nature and the sound of the sea, i now only lose myself on canvases, process old stories, paint them anew the way i like them, paint myself anew, paint you.">
+        Ich bin Leon-Kilian, ein 25 jähriger kreativer,
+        junger Rabauke, aufgewachsen an der Ostsee,
+        der sich zwischen Schulstress, dem Traum vom
+        erfolgreichen Fußballer und dem Erwachsenwerden
+        verlor und dabei das Ideal des kleinen, frechen
+        Fratz mit Sand in den Haaren vergaß, diesen
+        verpeilten burschen, der er mal war zumindest
+        bis jetzt durch die kunst und all dem was dazu
+        gehört, sketches in büchern, phrasen in der
+        notiz app, farben der natur und das rauschen
+        des meeres, verliere ich mich nur noch auf
+        leinwänden verarbeite alte geschichten, male
+        sie neu, wie sie mir gefallen, male mich neu,
+        dich.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- WERKE -->
+<div class="overlay" id="werke-overlay">
+  <div class="window">
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span data-en="works">werke</span></div>
+    <div class="window-body">
+      <img class="werke-banner" src="Hintergrundwerke.png" alt="making aesthetic out of not doing well" width="2560" height="1060">
+      <div class="werke-jahre" id="werke-jahre">
+        <button type="button" data-jahr="" aria-pressed="true" data-en="all">alle</button>
+        <button type="button" data-jahr="2024" aria-pressed="false">2024</button>
+        <button type="button" data-jahr="2025" aria-pressed="false">2025</button>
+        <button type="button" data-jahr="2026" aria-pressed="false">2026</button>
+        <button type="button" data-jahr="2027" aria-pressed="false">2027</button>
+      </div>
+      <p class="werke-leer" id="werke-leer" hidden>wir gehen insane</p>
+      <div class="werke-top" id="werke-top"></div>
+      <div class="werke-paare" id="werke-paare"></div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAILFENSTER -->
+<div class="overlay" id="ordner-detail-overlay">
+  <div class="window">
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span id="window-title">ordner</span></div>
+    <div class="window-body">
+      <div class="image-viewer-wrap">
+        <button class="carousel-arrow" id="bild-prev" aria-label="voriges bild">‹</button>
+        <div class="image-grid" id="image-grid"></div>
+        <button class="carousel-arrow" id="bild-next" aria-label="nächstes bild">›</button>
+      </div>
+      <div class="image-counter" id="image-counter"></div>
+      <div class="masse-wrap" id="masse-wrap">
+        <div class="masse-card" id="masse-card"><span class="masse-label" data-en="size">maße</span><span class="masse-wert" id="masse-wert"></span></div>
+        <div class="masse-card" id="material-card"><span class="masse-label">material</span><span class="masse-wert" id="material-wert"></span></div>
+        <div class="masse-card" id="erstellt-card"><span class="masse-label" data-en="created">erstellt</span><span class="masse-wert" id="erstellt-wert"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KONTAKT -->
+<div class="overlay" id="kontakt-overlay">
+  <div class="window">
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span data-en="contact">kontakt</span></div>
+    <div class="window-body">
+      <div class="kontakt-card">
+        <h3>get in touch!</h3>
+        <form id="kontakt-form">
+          <div class="kontakt-field"><label for="kontakt-name">name</label><input type="text" id="kontakt-name" required></div>
+          <div class="kontakt-field"><label for="kontakt-email">email</label><input type="email" id="kontakt-email" required></div>
+          <div class="kontakt-field"><label for="kontakt-message">message</label><textarea id="kontakt-message" rows="3" required></textarea></div>
+          <button type="submit" class="kontakt-submit" data-en="send">senden</button>
+        </form>
+        <p class="kontakt-alt"><span data-en="or dm">oder DM</span> &lt;3 <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener">instagram</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WIE KAUFE ICH KUNST -->
+<div class="overlay" id="kaufen-overlay">
+  <div class="window">
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span data-en="how to buy art">wie kaufe ich kunst</span></div>
+    <div class="window-body">
+      <p class="subtext" data-en="you can ask for all prices old school by mail or easily by dm :).">
+        alle preise kannst du oldschool per mail oder easy per DM erfragen :).
+      </p>
+
+      <div class="auftrag-feld">
+        <h3 data-en="i do commissions">i do auftragsarbeiten</h3>
+        <p data-en="you have something in mind that i haven't done yet, a gift, a combination ? whatever - let's talk &lt;3">
+          dir schwebt was vor, was ich bisher nicht umgesetzt habe ein geschenk, eine kombination ? whatever - lets talk &lt;3
+        </p>
+        <div class="auftrag-links">
+          <a href="mailto:leonkilianwandmacher@gmail.com?subject=auftragsarbeit" data-en="by mail">per mail</a>
+          <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener" data-en="by dm">per DM</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<div class="overlay" id="portfolio-overlay">
+  <div class="window">
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>portfolio</span></div>
+    <div class="window-body">
+      <iframe class="portfolio-frame" data-src="Portfolio Leeonkilian.pdf" title="portfolio"></iframe>
+      <p class="portfolio-alt"><a href="Portfolio Leeonkilian.pdf" target="_blank" rel="noopener" data-en="open portfolio as pdf">portfolio als pdf öffnen</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- COMMISSIONS -->
+<div class="overlay" id="commissions-overlay">
+  <div class="window">
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>commissions</span></div>
+    <div class="window-body">
+      <h3 class="com-titel" data-en="your story<br>on my canvas">deine geschichte<br>auf meiner leinwand</h3>
+      <p class="com-text" data-en="for everything that doesn't fit into a voice message.
+send me your songs, your feeling, your favourite person. i'll turn it into a painting.">für alles, was nicht in eine sprachnachricht passt.
+schick mir deine songs, dein gefühl, deinen lieblingsmenschen. ich mach ein bild draus.</p>
+      <p class="com-text" data-en="an individual, new piece, made only for you.">ein individuelles, neues bild, nur für dich.</p>
+
+      <form id="commissions-form">
+        <label for="com-name" data-en="your name *">dein name *</label>
+        <input id="com-name" required autocomplete="name">
+        <label for="com-mail" data-en="your email *">deine email *</label>
+        <input id="com-mail" type="email" required autocomplete="email">
+        <label for="com-idee" data-en="your idea (optional)">deine idee (optional)</label>
+        <textarea id="com-idee" rows="2" placeholder="die worte, das gefühl, die erinnerung für deine leinwand" data-ph-en="the words, the feeling, the memory you want on the canvas"></textarea>
+        <label for="com-mass" data-en="size (optional)">maße (optional)</label>
+        <input id="com-mass" placeholder="z. b. 90 x 120 cm, oder noch unsicher" data-ph-en="e.g. 90 x 120 cm, or not sure yet">
+        <button type="submit" class="com-senden" data-en="send my request">anfrage senden</button>
+      </form>
+      <p class="com-gruss">&lt;3<br>leon-kilian</p>
+    </div>
+  </div>
+</div>
+
+<!-- ROOMS -->
+<div class="overlay" id="rooms-overlay">
+  <div class="window">
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>rooms</span></div>
+    <div class="window-body"><div class="werk-list" id="rooms-desktop"></div></div>
+  </div>
+</div>
+
+<!-- AGB -->
+<div class="overlay" id="agb-overlay">
+  <div class="window">
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>agb</span></div>
+    <div class="window-body">
+      <h3 data-en="terms and conditions (German)">allgemeine geschäftsbedingungen</h3>
+      <h4>Geltungsbereich</h4><p>Diese AGB gelten, wenn du bei mir, Leon-Kilian Wandmacher (Richard-Wagner-Straße 42, 10585 Berlin), ein Werk kaufst oder eine Auftragsarbeit bestellst.</p>
+      <h4>Vertragsschluss</h4><p>Die Werke auf dieser Website sind noch kein verbindliches Angebot. Du fragst per E-Mail oder DM an. Der Vertrag steht, sobald du mein schriftliches Angebot annimmst.</p>
+      <h4>Preise und Zahlung</h4><p>Genannte Preise sind Endpreise. Versandkosten nenne ich dir vor Vertragsschluss gesondert, bei großen Formaten stimmen wir sie einzeln ab. Bei Sendungen in Länder außerhalb der EU können Zoll und Einfuhrabgaben anfallen, die du trägst. Bezahlt wird per Überweisung innerhalb von 7 Tagen.</p>
+      <h4>Auftragsarbeiten</h4><p>Motiv, Maße, Preis und Zeitrahmen legen wir vorher schriftlich fest. Zu Beginn sind 50 % als Anzahlung fällig, der Rest vor der Übergabe.</p>
+      <h4>Lieferung</h4><p>Als Richtwert dauert die Zustellung nach Zahlungseingang innerhalb Deutschlands 2 bis 4 Werktage, in der EU 5 bis 10 und weltweit 10 bis 15 Werktage. Bei großen Originalen kann es länger dauern, den Termin spreche ich persönlich mit dir ab. Abholung in Berlin ist nach Absprache möglich.</p>
+      <h4>Widerrufsrecht</h4><p>Kaufst du als Privatperson, kannst du innerhalb von 14 Tagen nach Erhalt widerrufen. Für individuell angefertigte Auftragsarbeiten gilt das nicht. Die Einzelheiten und das Formular stehen weiter unten auf dieser Seite.</p>
+      <h4>Rücksendung</h4><p>Bitte verpacke das Werk sorgfältig. Die Rücksendeadresse ist die oben genannte, die direkten Kosten der Rücksendung trägst du. Die Erstattung läuft über denselben Zahlungsweg, den du genutzt hast, nach den Regeln der Widerrufsbelehrung.</p>
+      <h4>Eigentumsvorbehalt</h4><p>Bis zur vollständigen Bezahlung bleibt das Werk mein Eigentum.</p>
+      <h4>Reklamation und Gewährleistung</h4><p>Es gelten die gesetzlichen Mängelrechte. Kommt ein Werk beschädigt an, schick mir bitte möglichst bald Fotos von Werk und Verpackung. Deine Rechte bleiben auch bestehen, wenn du das nicht sofort tust.</p>
+      <h4>Haftung</h4><p>Ich hafte nach den gesetzlichen Vorschriften.</p>
+      <h4>Urheberrecht</h4><p>Du erwirbst das Werk, nicht das Urheberrecht. Für Vervielfältigung oder gewerbliche Nutzung brauchst du meine schriftliche Zustimmung.</p>
+      <h4>Datenschutz</h4><p>Deine Daten nutze ich, um deine Anfrage und Bestellung abzuwickeln und zu versenden.</p>
+      <h4>Streitbeilegung</h4><p>Ich bin weder verpflichtet noch bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <h4>Änderungen</h4><p>Für deinen Kauf gilt die Fassung dieser AGB, die bei Vertragsschluss hier stand.</p>
+      <h4>Widerrufsbelehrung</h4><p>Das folgende Widerrufsrecht besteht nur für Verbraucher:innen.</p>
+      <h4>Widerrufsrecht</h4><p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem Sie oder ein von Ihnen benannter Dritter, der nicht der Beförderer ist, die Waren in Besitz genommen haben bzw. hat. Um Ihr Widerrufsrecht auszuüben, müssen Sie mich (Leon-Kilian Wandmacher, Richard-Wagner-Straße 42, 10585 Berlin, leonkilianwandmacher@gmail.com) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das untenstehende Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist. Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
+      <h4>Folgen des Widerrufs</h4><p>Wenn Sie diesen Vertrag widerrufen, habe ich Ihnen alle Zahlungen, die ich von Ihnen erhalten habe, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von mir angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei mir eingegangen ist. Für diese Rückzahlung verwende ich dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet. Ich kann die Rückzahlung verweigern, bis ich die Waren wieder zurückerhalten habe oder bis Sie den Nachweis erbracht haben, dass Sie die Waren zurückgesandt haben, je nachdem, welches der frühere Zeitpunkt ist. Sie haben die Waren unverzüglich und in jedem Fall spätestens binnen vierzehn Tagen ab dem Tag, an dem Sie mich über den Widerruf unterrichten, an mich zurückzusenden oder zu übergeben. Die Frist ist gewahrt, wenn Sie die Waren vor Ablauf der Frist von vierzehn Tagen absenden. Sie tragen die unmittelbaren Kosten der Rücksendung der Waren. Sie müssen für einen etwaigen Wertverlust der Waren nur aufkommen, wenn dieser Wertverlust auf einen zur Prüfung der Beschaffenheit, Eigenschaften und Funktionsweise der Waren nicht notwendigen Umgang mit ihnen zurückzuführen ist.</p>
+      <h4>Ausschluss</h4><p>Kein Widerrufsrecht besteht bei Waren, die nicht vorgefertigt sind und für deren Herstellung eine individuelle Auswahl oder Bestimmung durch Sie maßgeblich ist oder die eindeutig auf Ihre persönlichen Bedürfnisse zugeschnitten sind (z. B. Auftragsarbeiten).</p>
+      <h4>Muster-Widerrufsformular</h4><p>An Leon-Kilian Wandmacher, Richard-Wagner-Straße 42, 10585 Berlin, leonkilianwandmacher@gmail.com:<br>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)<br>Bestellt am (*) / erhalten am (*)<br>Name des/der Verbraucher(s)<br>Anschrift des/der Verbraucher(s)<br>Unterschrift (nur bei Mitteilung auf Papier)<br>Datum<br>(*) Unzutreffendes streichen.</p>
+      
+    </div>
+  </div>
+</div>
+
+<!-- IMPRESSUM -->
+<div class="overlay" id="impressum-overlay">
+  <div class="window">
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>impressum</span></div>
+    <div class="window-body">
+      <h3 data-en="legal notice">impressum</h3>
+      <p data-en="information according to § 5 DDG">Angaben gemäß § 5 DDG</p>
+      <p>Leon-Kilian Wandmacher<br>Richard-Wagner-Straße 42<br>10585 Berlin<br>Germany</p>
+      <p data-en="contact">Kontakt</p>
+      <p><a href="mailto:leonkilianwandmacher@gmail.com">leonkilianwandmacher@gmail.com</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+let herkunftsOverlayId = null;
+
+/* Sprache */
+let sprache = "de";
+try { if (localStorage.getItem("sprache") === "en") sprache = "en"; } catch (e) {}
+
+function nameAnzeige(f) {
+  return sprache === "en" && f.en ? f.en : f.name;
+}
+function matAnzeige(m) {
+  if (!m || sprache !== "en") return m || "";
+  return m.replace("acryl, chalk auf leinwand", "acrylic, chalk on canvas")
+          .replace("acryl auf leinwand", "acrylic on canvas");
+}
+function beschrAnzeige(b) {
+  return sprache === "en" && b === "verkauft" ? "sold" : b;
+}
+
+/* Popup-System */
+function openPopupById(popupId) {
+  const popup = document.getElementById(popupId);
+  if (!popup) return;
+  if (popupId === "werke-overlay") werkeBauen();
+  document.getElementById("werk-preview").classList.remove("active");
+  document.querySelectorAll(".overlay.active").forEach(o => o.classList.remove("active"));
+  popup.querySelectorAll("iframe[data-src]").forEach(f => {
+    f.src = f.dataset.src;
+    f.removeAttribute("data-src");
+  });
+  popup.querySelectorAll(".window").forEach(w => {
+    w.classList.remove("maximized", "minimizing");
+    const body = w.querySelector(".window-body");
+    if (body) {
+      body.style.scrollBehavior = "auto";
+      body.scrollTop = 0;
+      body.style.scrollBehavior = "";
+    }
+  });
+  void popup.offsetWidth;
+  popup.classList.add("active");
+}
+
+document.querySelectorAll("[data-popup]").forEach(item => {
+  item.addEventListener("click", () => {
+    const id = item.dataset.popup;
+    const name = id.replace("-overlay", "");
+    herkunftsOverlayId = null;
+    openPopupById(id);
+    adresseSetzen("#" + name);
+  });
+});
+
+function adresseSetzen(hash) {
+  try {
+    if (location.hash !== hash) history.pushState(null, "", hash || location.pathname + location.search);
+  } catch (e) {}
+}
+
+function ausHash() {
+  const name = location.hash.slice(1);
+  const ziel = name && name !== "ordner-detail" ? document.getElementById(name + "-overlay") : null;
+  if (ziel && ziel.classList.contains("overlay")) {
+    herkunftsOverlayId = null;
+    openPopupById(name + "-overlay");
+  } else {
+    herkunftsOverlayId = null;
+    document.querySelectorAll(".overlay.active").forEach(o => o.classList.remove("active"));
+  }
+}
+window.addEventListener("hashchange", ausHash);
+window.addEventListener("popstate", ausHash);
+
+/* Werke-Daten */
+const folders = [
+  { name: "whydoyouthinkwemet", masse: "90 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2026",beschreibung: "verkauft",
+    images: ["met.png", "whydoyouthinkwemet4.JPG", "whydoyouthinkwemet3.JPG"] },
+  { name: "homageancro", masse: "100 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2023", beschreibung: "verkauft",
+    images: ["cro.png", "DSC00549.jpg", "DSC00548.jpg", "DSC00559.jpg"] },
+  { name: "schönerTag", masse: "120 x 90 cm", material: "acryl, chalk auf leinwand", erstellt: "2024", beschreibung: "verkauft",
+    images: ["tag.png", "DSC00592.jpg", "DSC00589.jpg"] },
+  { name: "snoopy", masse: "100 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2024", beschreibung: "verkauft",
+    images: ["snoops.png"] },
+  { name: "vergissmichnichtzuschnell", masse: "90 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2026", beschreibung: "verkauft",
+    images: ["vergissmich.png", "vergissmichnichtzuschnell2.JPG", "vergissmichnichtzuschnell3.JPG"] },
+  { name: "notdoingwell", masse: "90 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2025",
+    beschreibung: "verkauft", images: ["aesthetic.png", "DSC00526.jpg", "DSC00538.jpg"] },
+  { name: "feverdream", masse: "50 x 70 cm", material: "acryl auf leinwand", erstellt: "2024", beschreibung: "verkauft",
+    images: ["feverdream.png"] },
+  { name: "letterfromfelix", masse: "90 x 120 cm", material: "acryl auf leinwand", erstellt: "2025",
+    images: ["filix.png"] },
+  { name: "schäfchenzählen", masse: "90 x 120 cm", material: "acryl auf leinwand", erstellt: "2026", beschreibung: "verkauft",
+    images: ["schaf.png"] },
+  { name: "hugme", masse: "100 x 110 cm", material: "acryl auf leinwand", erstellt: "2025",
+    images: ["hugme.png"] },
+  { name: "küssenwiruns", masse: "120 x 90 cm", material: "acryl, chalk auf leinwand", erstellt: "2025", beschreibung: "verkauft",
+    images: ["mwuah.png"] },
+  { name: "erinnerunganblau", masse: "90 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2026",
+    images: ["blue.png"] },
+  { name: "uberX", masse: "90 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2024",
+    images: ["uberx.png"] },
+  { name: "schiffsbrüchig", masse: "90 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2025",
+    images: ["bruch.png"] },
+  { name: "unsortiert", masse: "90 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2025",
+    images: ["blau.png"] },
+  { name: "patchworkhug", masse: "120 x 90 cm", material: "acryl, chalk auf leinwand", erstellt: "2026",
+    images: ["hugme.png"] },
+  { name: "1millionen minuten", masse: "90 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2026", beschreibung: "verkauft",
+    images: ["einemillionen.png"] },
+  { name: "du bist so rosa", masse: "90 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2026",
+    images: ["rosi.png"] },
+  { name: "dackel (auftragsarbeit)", en: "dackel (commission)", masse: "90 x 120 cm", material: "acryl, chalk auf leinwand", erstellt: "2026", beschreibung: "verkauft",
+    images: ["hund.png"] },
+  { name: "loser abc (bilderrahmen)", en: "loser abc (picture frame)", masse: "60x80 cm", material: "acryl, chalk auf leinwand", erstellt: "2026", beschreibung: "verkauft",
+    images: ["bilderrahmen.png"] },
+  { name: "happy birthday lea", masse: "140x 180 cm", material: "acryl, chalk auf leinwand", erstellt: "2026", beschreibung: "verkauft",
+    images: ["geburtstag.png"] }
+];
+
+const roomFolders = [
+  { name: "Raum eins", en: "room one", images: ["Raum1.JPG", "Raum1.1.JPG"] },
+  { name: "Raum zwei", en: "room two", images: ["Raum2.JPG"] },
+  { name: "Raum drei", en: "room three", images: ["Raum3.jpg"] },
+  { name: "Raum vier", en: "room four", images: ["Raum4.JPG", "Raum4.1.JPG"] },
+  { name: "Raum fuenf", en: "room five", images: ["Raum5.JPG"] },
+  { name: "Raum sechs", en: "room six", images: ["Bildflur2.jpg", "Bildflur.jpg", "Bildflur1.jpg"] },
+  { name: "Raum sieben", en: "room seven", images: ["Raum7.jpg"] },
+  { name: "Raum acht", en: "room eight", images: ["IMG_2808.jpg"] }
+];
+
+const ordnerOverlay = document.getElementById("ordner-detail-overlay");
+const windowTitle = document.getElementById("window-title");
+const imageGrid = document.getElementById("image-grid");
+
+function werkKarte(folder) {
+  const cell = document.createElement("div");
+  cell.className = "werk";
+  cell.innerHTML = `
+    <div class="bild"><img src="${folder.images[0]}" alt="${nameAnzeige(folder)}" loading="lazy" decoding="async"></div>
+    <div>
+      <div class="cap"><span>${nameAnzeige(folder)}</span><span>${folder.erstellt || ""}</span></div>
+      <div class="sub">${folder.masse || ""}</div>
+      <div class="sub">${matAnzeige(folder.material)}</div>
+      ${folder.beschreibung ? `<div class="sub verkauft">${beschrAnzeige(folder.beschreibung)}</div>` : ""}
+    </div>`;
+  cell.addEventListener("click", () => openFolder(folder, "werke-overlay"));
+  return cell;
+}
+
+const werkeTop = document.getElementById("werke-top");
+const werkePaare = document.getElementById("werke-paare");
+
+/* Oben Slider, darunter Raster */
+let werkeGebaut = false;
+let werkeJahr = "";
+function werkeBauen() {
+  if (werkeGebaut) return;
+  werkeGebaut = true;
+  const fragTop = document.createDocumentFragment();
+  const fragPaare = document.createDocumentFragment();
+  folders.filter(f => !werkeJahr || f.erstellt === werkeJahr).forEach(folder => {
+    fragTop.appendChild(werkKarte(folder));
+    fragPaare.appendChild(werkKarte(folder));
+  });
+  document.getElementById("werke-leer").hidden = !(werkeJahr && !folders.some(f => f.erstellt === werkeJahr));
+  werkeTop.appendChild(fragTop);
+  werkePaare.appendChild(fragPaare);
+}
+
+/* Jahres-Reiter */
+const jahrBtns = document.querySelectorAll("#werke-jahre button");
+jahrBtns.forEach(btn => btn.addEventListener("click", () => {
+  werkeJahr = btn.dataset.jahr;
+  jahrBtns.forEach(b => b.setAttribute("aria-pressed", b === btn));
+  werkeGebaut = false;
+  werkeTop.innerHTML = "";
+  werkePaare.innerHTML = "";
+  werkeBauen();
+  werkeTop.scrollLeft = 0;
+}));
+
+/* Im Leerlauf vorbereiten, damit "werke" sofort aufgeht */
+const imLeerlauf = window.requestIdleCallback || (fn => setTimeout(fn, 800));
+window.addEventListener("load", () => {
+  imLeerlauf(() => {
+    werkeBauen();
+    folders.slice(0, 4).forEach(f => { new Image().src = f.images[0]; });
+  });
+});
+
+/* Rooms */
+function roomsBauen() {
+  const preview = document.getElementById("werk-preview");
+  const ziel = document.getElementById("rooms-desktop");
+  ziel.innerHTML = "";
+  roomFolders.forEach(folder => {
+    const el = document.createElement("div");
+    el.className = "werk-item";
+    el.textContent = nameAnzeige(folder);
+    if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+      el.addEventListener("mouseenter", () => { preview.src = folder.images[0]; preview.classList.add("active"); });
+      el.addEventListener("mousemove", e => {
+        preview.style.transform = `translate(${e.clientX + 20}px, ${e.clientY - 90}px)`;
+      });
+      el.addEventListener("mouseleave", () => preview.classList.remove("active"));
+    }
+    el.addEventListener("click", () => openFolder(folder, "rooms-overlay"));
+    ziel.appendChild(el);
+  });
+}
+roomsBauen();
+
+/* Kontaktformular */
+document.getElementById("kontakt-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const name = document.getElementById("kontakt-name").value;
+  const email = document.getElementById("kontakt-email").value;
+  const nachricht = document.getElementById("kontakt-message").value;
+  const betreff = encodeURIComponent("nachricht von " + name);
+  const body = encodeURIComponent(nachricht + "\n\nvon: " + name + "\nemail: " + email);
+  window.location.href = `mailto:leonkilianwandmacher@gmail.com?subject=${betreff}&body=${body}`;
+});
+
+/* Detailbilder */
+let aktuellesBildIndex = 0;
+let aktuellerOrdner = null;
+const bildPrevBtn = document.getElementById("bild-prev");
+const bildNextBtn = document.getElementById("bild-next");
+const imageCounter = document.getElementById("image-counter");
+
+function bildRendern() {
+  imageGrid.innerHTML = "";
+  const img = document.createElement("img");
+  img.decoding = "async";
+  img.src = aktuellerOrdner.images[aktuellesBildIndex];
+  img.alt = nameAnzeige(aktuellerOrdner);
+  imageGrid.appendChild(img);
+  const naechstes = aktuellerOrdner.images[aktuellesBildIndex + 1];
+  if (naechstes) new Image().src = naechstes;
+  const anzahl = aktuellerOrdner.images.length;
+  imageCounter.textContent = anzahl > 1 ? `${aktuellesBildIndex + 1} / ${anzahl}` : "";
+  bildPrevBtn.style.visibility = anzahl > 1 ? "visible" : "hidden";
+  bildNextBtn.style.visibility = anzahl > 1 ? "visible" : "hidden";
+  bildPrevBtn.disabled = aktuellesBildIndex === 0;
+  bildNextBtn.disabled = aktuellesBildIndex === anzahl - 1;
+}
+
+bildPrevBtn.addEventListener("click", () => {
+  if (aktuellesBildIndex > 0) {
+    aktuellesBildIndex--;
+    bildRendern();
+  }
+});
+bildNextBtn.addEventListener("click", () => {
+  if (aktuellerOrdner && aktuellesBildIndex < aktuellerOrdner.images.length - 1) {
+    aktuellesBildIndex++;
+    bildRendern();
+  }
+});
+
+function openFolder(folder, herkunftId) {
+  windowTitle.textContent = nameAnzeige(folder);
+  aktuellerOrdner = folder;
+  aktuellesBildIndex = 0;
+  bildRendern();
+
+  const felder = [
+    { wert: "masse-wert", card: "masse-card", daten: folder.masse },
+    { wert: "material-wert", card: "material-card", daten: matAnzeige(folder.material) },
+    { wert: "erstellt-wert", card: "erstellt-card", daten: folder.erstellt }
+  ];
+
+  let mindestensEins = false;
+  felder.forEach(f => {
+    document.getElementById(f.wert).textContent = f.daten || "";
+    document.getElementById(f.card).style.display = f.daten ? "block" : "none";
+    if (f.daten) mindestensEins = true;
+  });
+
+  document.getElementById("masse-wrap").style.display = mindestensEins ? "grid" : "none";
+  herkunftsOverlayId = herkunftId || null;
+
+  if (herkunftsOverlayId) {
+    const h = document.getElementById(herkunftsOverlayId);
+    if (h) h.classList.remove("active");
+  }
+
+  ordnerOverlay.classList.add("active");
+}
+
+function schliesseOverlay(overlay) {
+  overlay.classList.remove("active");
+}
+
+function detailSchliessen() {
+  ordnerOverlay.classList.remove("active");
+  if (herkunftsOverlayId) {
+    const h = document.getElementById(herkunftsOverlayId);
+    if (h) h.classList.add("active");
+    herkunftsOverlayId = null;
+  }
+}
+
+function schliesse(overlay) {
+  if (overlay === ordnerOverlay) {
+    detailSchliessen();
+    return;
+  }
+  schliesseOverlay(overlay);
+  if (location.hash) adresseSetzen("");
+}
+
+/* Fenster-Buttons */
+document.querySelectorAll(".dot.red").forEach(dot => {
+  dot.addEventListener("click", e => {
+    e.stopPropagation();
+    const overlay = dot.closest(".overlay");
+    if (overlay) schliesse(overlay);
+  });
+});
+
+document.querySelectorAll(".dot.yellow").forEach(dot => {
+  dot.addEventListener("click", e => {
+    e.stopPropagation();
+    const win = dot.closest(".window");
+    const overlay = dot.closest(".overlay");
+    if (!win || !overlay) return;
+    win.classList.add("minimizing");
+    setTimeout(() => {
+      schliesse(overlay);
+      win.classList.remove("minimizing");
+    }, 260);
+  });
+});
+
+document.querySelectorAll(".dot.green").forEach(dot => {
+  dot.addEventListener("click", e => {
+    e.stopPropagation();
+    const win = dot.closest(".window");
+    if (win) win.classList.toggle("maximized");
+  });
+});
+
+document.querySelectorAll(".overlay").forEach(overlay => {
+  overlay.addEventListener("click", e => {
+    if (e.target === overlay) schliesse(overlay);
+  });
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  document.querySelectorAll(".overlay.active").forEach(schliesse);
+});
+
+/* Sprachwechsel */
+const langBtns = document.querySelectorAll(".lang-switch button");
+
+function textUebersetzen() {
+  document.documentElement.lang = sprache;
+  document.querySelectorAll("[data-en]").forEach(el => {
+    if (el.dataset.de === undefined) el.dataset.de = el.innerHTML;
+    el.innerHTML = sprache === "en" ? el.dataset.en : el.dataset.de;
+  });
+  langBtns.forEach(b => {
+    const aktiv = b.dataset.lang === sprache;
+    b.classList.toggle("aktiv", aktiv);
+    b.setAttribute("aria-pressed", aktiv);
+  });
+}
+
+function detailAktualisieren() {
+  if (!aktuellerOrdner) return;
+  windowTitle.textContent = nameAnzeige(aktuellerOrdner);
+  document.getElementById("material-wert").textContent = matAnzeige(aktuellerOrdner.material);
+  const img = imageGrid.querySelector("img");
+  if (img) img.alt = nameAnzeige(aktuellerOrdner);
+}
+
+function spracheWechseln(neu) {
+  if (neu === sprache) return;
+  sprache = neu;
+  try { localStorage.setItem("sprache", sprache); } catch (e) {}
+  textUebersetzen();
+  werkeGebaut = false;
+  werkeTop.innerHTML = "";
+  werkePaare.innerHTML = "";
+  werkeBauen();
+  roomsBauen();
+  detailAktualisieren();
+}
+langBtns.forEach(b => b.addEventListener("click", () => spracheWechseln(b.dataset.lang)));
+
+textUebersetzen();
+
+if (location.hash) ausHash();
+</script>
+<script>
+(function(){
+  const form = document.getElementById("commissions-form");
+  const felder = form.querySelectorAll("[data-ph-en]");
+  felder.forEach(f => f.dataset.phDe = f.placeholder);
+  const platzhalter = () => felder.forEach(f => f.placeholder = sprache === "en" ? f.dataset.phEn : f.dataset.phDe);
+  document.querySelectorAll(".lang-switch button").forEach(b => b.addEventListener("click", platzhalter));
+  platzhalter();
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const w = id => document.getElementById(id).value;
+    const text = "name: " + w("com-name") + "\nemail: " + w("com-mail") +
+      "\nmaße: " + (w("com-mass") || "offen") + "\n\nidee:\n" + (w("com-idee") || "offen");
+    location.href = "mailto:leonkilianwandmacher@gmail.com?subject=" +
+      encodeURIComponent("auftragsarbeit von " + w("com-name")) + "&body=" + encodeURIComponent(text);
+  });
+})();
+</script>
+
+<script>
+/* Video läuft, solange "über mich" offen ist */
+(function(){
+  const fenster = document.getElementById("about-overlay");
+  const video = fenster.querySelector("video");
+  new MutationObserver(() => {
+    if (fenster.classList.contains("active")) video.play().catch(() => {});
+    else video.pause();
+  }).observe(fenster, {attributes:true, attributeFilter:["class"]});
+})();
+</script>
+<script>
+/* Kopfzeile: Name + Navigation in jedem Reiter */
+(function(){
+  const punkte = [["about","über mich","about me"],["werke","werke","works"],["kaufen","wie kaufe ich kunst","how to buy art"],["rooms","rooms"],["commissions","commissions"],["kontakt","kontakt","contact"],["portfolio","portfolio"]];
+  document.querySelectorAll(".overlay").forEach(overlay => {
+    const kopf = document.createElement("div");
+    kopf.className = "kopf";
+    kopf.innerHTML = '<button type="button" class="kopf-name">leon kilian wandmacher</button><nav>' +
+      punkte.map(([id, de, en]) => `<button type="button" data-ziel="${id}"${overlay.id === id + "-overlay" ? ' class="hier"' : ""}><span${en ? ` data-en="${en}"` : ""}>${de}</span></button>`).join("") + '</nav>';
+    overlay.querySelector(".window-body").prepend(kopf);
+    kopf.querySelector(".kopf-name").addEventListener("click", () => {
+      overlay.classList.remove("active");
+      adresseSetzen("");
+    });
+    kopf.querySelectorAll("[data-ziel]").forEach(b => b.addEventListener("click", () => {
+      herkunftsOverlayId = null;
+      openPopupById(b.dataset.ziel + "-overlay");
+      adresseSetzen("#" + b.dataset.ziel);
+    }));
+  });
+  textUebersetzen();
+})();
+</script>
+<script>
+/* Fußzeile: feine Linie + Kontakt in jedem Reiter */
+(function(){
+  document.querySelectorAll(".overlay .window-body").forEach(body => {
+    const fuss = document.createElement("footer");
+    fuss.className = "fuss";
+    fuss.innerHTML = `
+      <p>leon kilian wandmacher</p>
+      <p>making aesthetic out of not doing well</p>
+      <p data-en="contact for commissions and collaborations">kontakt für commissions und kollaborationen</p>
+      <p>★</p>
+      <a href="mailto:leonkilianwandmacher@gmail.com">email</a>
+      <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener">instagram</a>
+      <p></p>
+      <a href="#impressum">impressum</a>
+      <a href="#agb">agb &amp; widerruf</a>`;
+    body.appendChild(fuss);
+  });
+  textUebersetzen();
+})();
+</script>
+</body>
+</html>.menu h2:nth-child(2){--farbe:#F0C3D8}
+.menu h2:nth-child(3){--farbe:#F2C9B3}
+.menu h2:nth-child(4){--farbe:#D3E3B5}
+.menu h2:hover{background:var(--farbe);color:var(--blau)}
+.insta{margin:22px 0 0;font-size:14px;color:#F7A8D0;text-align:center}
+.insta a{color:#F7A8D0;text-decoration:underline}
+.insta a:hover{opacity:.6}
+
+/* Kontakt + Portfolio unten mittig */
+.menu-unten{
+  position:fixed;
+  left:0;right:0;
+  bottom:max(18px,env(safe-area-inset-bottom));
+  display:flex;
+  justify-content:center;
+  gap:28px;
+  z-index:1;
+}
+.menu-unten button{
+  font:inherit;
+  font-size:14px;
+  color:#F0E19B;
+  background:none;
+  border:0;
+  padding:8px 6px;
+  cursor:pointer;
+  transition:opacity .18s;
+}
+.menu-unten button:hover{opacity:.55}
+
+/* Sprachwechsel oben rechts */
+.lang-switch{
+  position:fixed;
+  top:max(14px,env(safe-area-inset-top));
+  right:14px;
+  z-index:1;
+  display:flex;
+  gap:10px;
+}
+.lang-switch button{
+  font:inherit;
+  font-size:14px;
+  color:var(--farbe);
+  padding:7px 18px;
+  border:2px solid var(--farbe);
+  border-radius:20px;
+  background:transparent;
+  cursor:pointer;
+  transition:background .18s,color .18s;
+}
+.lang-switch button[data-lang="de"]{--farbe:#F0E19B}
+.lang-switch button[data-lang="en"]{--farbe:#D6C3DA}
+.lang-switch button:hover,
+.lang-switch button.aktiv{background:var(--farbe);color:var(--blau)}
+.lang-switch button.aktiv{cursor:default}
+
+.overlay{position:fixed;inset:0;background:rgba(0,33,255,.15);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility 0s linear .22s;z-index:50;overscroll-behavior:contain}
+.overlay.active{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease,visibility 0s}
+.window{width:min(560px,88vw);max-height:80vh;display:flex;flex-direction:column;overflow:hidden;background:var(--papier);border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.3);transform:translateY(24px) scale(.94);transition:transform .28s cubic-bezier(.2,.9,.25,1.2),opacity .22s ease,width .28s ease,max-height .28s ease}
+.overlay.active .window{transform:none}
+.window.maximized{width:min(1000px,96vw)!important;max-height:94vh!important}
+.window.minimizing{transform:translate(-42vw,42vh) scale(.05);opacity:0}
+#werke-overlay .window{width:min(980px,94vw);max-height:88vh}
+#ordner-detail-overlay .window{width:min(560px,92vw)}
+.titlebar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid rgba(0,33,255,.1);position:sticky;top:0;z-index:20}
+.dot{width:11px;height:11px;border-radius:50%;cursor:pointer;transition:opacity .15s}
+.dot:hover{opacity:.7}
+.dot.red{background:#ec6a5e}.dot.yellow{background:#f4bf4f}.dot.green{background:#61c454}
+.titlebar span{margin-left:8px;font-size:12px;opacity:.6}
+.window-body{padding:18px;min-width:0;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(0,33,255,.28) transparent}
+.subtext{font-size:16px}
+#about-overlay .subtext{font-size:14px;line-height:1.5}
+
+/* Wie kaufe ich kunst */
+#kaufen-overlay .subtext{margin:0}
+.auftrag-feld{margin-top:22px;padding-top:18px;border-top:1px solid var(--linie)}
+.auftrag-feld h3{font-family:"handschrift leon-kilian";font-weight:normal;font-size:26px;line-height:1.1;margin:0 0 10px}
+.auftrag-feld p{margin:0;font-size:14px;line-height:1.5}
+.auftrag-links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+
+/* Werke */
+.werke-banner{display:block;width:100%;height:auto;aspect-ratio:2560/1060;object-fit:cover;margin-bottom:22px}
+.werk{cursor:pointer;min-width:0;transition:opacity .18s}
+.werk:hover{opacity:.65}
+.cap{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:bold;margin-top:8px}
+.sub{font-size:9px;line-height:1.4;opacity:.75}
+.sub.verkauft{color:#f00;opacity:1}
+
+/* Obere horizontale Galerie */
+.werke-top{
+  display:flex;
+  gap:16px;
+  width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:2px 0 14px;
+  scroll-snap-type:x proximity;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  overscroll-behavior-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(0,33,255,.28) transparent;
+}
+.werke-top .werk{
+  flex:0 0 calc((100% - 32px) / 3);
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  scroll-snap-align:start;
+}
+.werke-top .bild{
+  width:100%;
+  aspect-ratio:0.92 / 1;
+  background:#ecebe4;
+  border-radius:20px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+.werke-top img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+/* Unteres Raster */
+.werke-paare{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  margin-top:28px;
+  border-top:1px solid var(--linie);
+}
+.werke-paare .werk{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:420px;
+  padding:14px 12px 12px;
+  border-bottom:1px solid var(--linie);
+}
+.werke-paare .werk:nth-child(odd){border-right:1px solid var(--linie)}
+.werke-paare .bild{
+  width:100%;
+  height:320px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 0 18px;
+  background:#ecebe4;
+  border-radius:10px;
+  overflow:hidden;
+}
+.werke-paare img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+/* Detailfenster */
+.image-viewer-wrap{display:flex;align-items:center;gap:8px;padding:6px 0 10px}
+.image-grid{flex:1;min-width:0;display:flex;justify-content:center}
+.image-grid img{display:block;width:100%;max-width:420px;height:auto;object-fit:contain;background:#fff;padding:10px;border-radius:4px;box-shadow:0 18px 40px rgba(0,33,255,.18)}
+.image-counter{text-align:center;font-size:12px;opacity:.6;margin:-4px 0 10px}
+.carousel-arrow{flex-shrink:0;width:32px;height:32px;border:none;border-radius:50%;background:var(--blau);color:var(--papier);font-size:16px;line-height:1;cursor:pointer}
+.carousel-arrow:disabled{opacity:.3;cursor:default}
+.masse-wrap{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--linie)}
+.masse-card{padding:10px 8px 0;min-width:0}
+.masse-label{display:block;font-size:9px;opacity:.6;margin-bottom:4px}
+.masse-wert{display:block;font-family:"handschrift leon-kilian";font-size:clamp(11px,1.6vw,16px);line-height:1.2}
+
+/* Rooms */
+.werk-list{display:flex;flex-direction:column;align-items:center;gap:16px;padding:6px 4px 10px}
+.werk-item{font-family:"handschrift leon-kilian";font-size:24px;text-align:center;cursor:pointer;transition:opacity .18s}
+.werk-item:hover{opacity:.55}
+.werk-preview{position:fixed;left:0;top:0;will-change:transform;width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;box-shadow:0 16px 34px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .15s;z-index:100}
+.werk-preview.active{opacity:1}
+
+/* Kontakt */
+#kontakt-overlay .window-body{padding:24px;background:repeating-linear-gradient(90deg,#F7A8D0,#F7A8D0 11px,var(--blau) 11px,var(--blau) 22px)}
+.kontakt-card{background:#f4f2ef;border-radius:4px;padding:30px 26px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.kontakt-card h3{font-family:"handschrift leon-kilian";font-size:26px;margin:0 0 22px;text-align:center}
+.kontakt-field{margin-bottom:18px}
+.kontakt-field label{display:block;font-size:11px;opacity:.6;margin-bottom:4px}
+.kontakt-field input,.kontakt-field textarea{width:100%;border:none;border-bottom:1px solid rgba(0,33,255,.35);background:transparent;font-family:"schrift website",sans-serif;color:var(--blau);font-size:14px;padding:4px 0;resize:none}
+.kontakt-field input:focus,.kontakt-field textarea:focus{outline:none;border-bottom-color:var(--blau)}
+.kontakt-submit{display:block;margin:22px auto 4px;padding:10px 26px;border:1px solid var(--blau);border-radius:20px;background:var(--blau);color:#f4f2ef;font-family:"schrift website",sans-serif;cursor:pointer}
+.kontakt-alt{text-align:center;margin-top:18px;font-size:13px}
+
+/* Portfolio */
+#portfolio-overlay .window{width:min(980px,94vw);max-height:90vh}
+#portfolio-overlay .window-body{padding:0}
+.portfolio-frame{display:block;width:100%;height:78vh;border:0;background:#fff}
+.portfolio-alt{text-align:center;font-size:13px;margin:0;padding:12px}
+
+/* Responsive */
+@media (min-width:601px) and (max-width:900px){
+  .werke-top .werk{flex-basis:calc((100% - 16px) / 2)}
+  .werke-paare .bild{height:280px}
+}
+@media (max-width:600px){
+  .page{padding:0 16px 20px}
+  .overlay{padding:10px;align-items:flex-start;overflow-y:auto}
+  .window,#werke-overlay .window,#ordner-detail-overlay .window{width:92vw;max-width:92vw;max-height:calc(100vh - 20px);margin:10px auto;overflow-x:hidden}
+  .window-body{padding:12px}
+  .werke-top{gap:10px;padding-bottom:10px}
+  .werke-top .werk{flex-basis:84%}
+  .werke-top .bild{aspect-ratio:0.92 / 1;padding:14px;border-radius:16px}
+  .werke-paare{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+  .werke-paare .werk{min-height:250px;padding:10px 8px}
+  .werke-paare .bild{height:190px;padding:8px 0}
+  .cap{font-size:9px;flex-direction:column;gap:0}
+  .sub{font-size:8px}
+  .carousel-arrow{width:26px;height:26px;font-size:13px}
+  .image-grid img{padding:7px}
+  .masse-wert{font-size:11px}
+
+  /* Portfolio füllt auf dem Handy fast den ganzen Bildschirm */
+  #portfolio-overlay .window{
+    width:96vw;
+    max-width:96vw;
+    height:calc(100vh - 20px);
+    height:calc(100dvh - 20px);
+    max-height:calc(100dvh - 20px);
+  }
+  #portfolio-overlay .window-body{
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    padding:0;
+  }
+  .portfolio-frame{
+    flex:1 1 auto;
+    height:auto;
+    min-height:0;
+  }
+  .portfolio-alt{padding:10px;font-size:12px}
+  .lang-switch{gap:6px;right:10px}
+  .lang-switch button{padding:6px 14px}
+}
+
+/* Weniger Bewegung, wenn im System so eingestellt */
+@media (prefers-reduced-motion:reduce){
+  .window-body,.werke-top{scroll-behavior:auto}
+  .window,.overlay{transition:none}
+}
+.menu h2:nth-child(5){--farbe:#D6C3DA}
+#commissions-overlay .window{width:min(560px,92vw)}
+#commissions-overlay .window-body{padding:26px 22px}
+.com-titel{font-family:"handschrift leon-kilian";font-weight:normal;font-size:clamp(30px,6vw,46px);line-height:1.15;margin:4px 0 24px;transform:rotate(-3deg);text-align:center}
+.com-text{font-family:"schrift website";font-size:14px;line-height:1.7;margin:0 0 16px}
+#commissions-form{margin-top:22px;padding-top:22px;border-top:1px solid var(--linie)}
+#commissions-form label{display:block;font-size:12px;letter-spacing:.08em}
+#commissions-form input,#commissions-form textarea{width:100%;border:0;border-bottom:1px solid var(--blau);border-radius:0;background:transparent;color:var(--blau);font:inherit;font-size:16px;padding:10px 0 6px;margin-bottom:22px;resize:vertical}
+#commissions-form input:focus,#commissions-form textarea:focus{outline:0;border-bottom-width:2px}
+#commissions-form ::placeholder{color:var(--blau);opacity:.45}
+.com-senden{font:inherit;font-size:13px;letter-spacing:.1em;color:var(--blau);background:transparent;border:1px solid var(--blau);padding:14px 30px;cursor:pointer}
+.com-senden:hover,.com-senden:focus-visible{background:var(--blau);color:var(--papier)}
+.com-gruss{font-family:"handschrift leon-kilian";font-size:22px;margin:30px 0 0}
+
+.werke-jahre{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px}
+.werke-jahre button{font-family:"schrift website";font:inherit;font-size:13px;color:var(--blau);background:transparent;border:1px solid var(--blau);border-radius:20px;padding:6px 16px;cursor:pointer}
+.werke-jahre button[aria-pressed="true"]{background:var(--blau);color:var(--papier)}
+.werke-leer{font-family:"handschrift leon-kilian";font-size:clamp(34px,8vw,72px);line-height:1.2;text-align:center;margin:60px 0}
+.werke-leer:not([hidden]) ~ div{display:none}
+
+/* Jeder Reiter füllt den ganzen Bildschirm */
+.overlay{background:var(--papier);backdrop-filter:none;padding:0!important;align-items:stretch!important;overflow:hidden!important;transition:none}
+.overlay .window{width:100vw!important;max-width:100vw!important;height:100vh!important;height:100dvh!important;max-height:none!important;margin:0!important;border-radius:0;box-shadow:none}
+.titlebar{padding-top:max(10px,env(safe-area-inset-top))}
+.overlay .window-body{padding-left:max(18px,calc((100% - 560px)/2))!important;padding-right:max(18px,calc((100% - 560px)/2))!important}
+#werke-overlay .window-body{padding-left:max(12px,calc((100% - 980px)/2))!important;padding-right:max(12px,calc((100% - 980px)/2))!important}
+#portfolio-overlay .window-body{display:flex;flex-direction:column;overflow:hidden;padding:0!important}
+#portfolio-overlay .portfolio-frame{flex:1;height:auto;min-height:0}
+
+/* Video so breit wie der Text */
+.about-video{display:block;width:100%;height:auto;max-height:70vh;margin:22px 0 0;border-radius:10px}
+
+/* Texte in allen Reitern zentriert */
+.window-body,.window-body input,.window-body textarea{text-align:center}
+.cap,.auftrag-links{justify-content:center}
+.com-senden{display:block;margin:0 auto}
+
+/* Video oben, so breit wie der Text */
+#about-overlay .about-video{width:100%;height:auto;max-height:none;margin:0 0 22px;border-radius:10px}
+
+
+/* Ruhiges Layout: eine mittige Spalte */
+.overlay .window,.overlay .titlebar{background:#fff}
+.titlebar{border-bottom:0}
+.titlebar span{display:none}
+.overlay .window-body,#werke-overlay .window-body{padding:24px max(22px,calc((100% - 640px)/2)) 64px!important;line-height:2;letter-spacing:.05em}
+#portfolio-overlay .window-body{padding:0!important}
+.window-body .subtext,#about-overlay .subtext,.com-text,.auftrag-feld p{font-size:15px;line-height:2.2;margin:0 0 32px}
+#about-overlay .subtext{max-width:none;padding:0;margin:32px 0 0}
+#about-overlay .about-video{width:100%;max-width:none;margin:0;border-radius:0}
+.auftrag-feld{border:0;padding:0}
+.auftrag-links{flex-direction:column;align-items:center;gap:6px;font-size:15px}
+.auftrag-links a,.kontakt-alt a{text-underline-offset:6px}
+#kontakt-overlay .window-body{background-color:#fff!important;background-image:none!important}
+.kontakt-card{background:none;box-shadow:none;padding:0}
+#commissions-form{border:0}
+
+/* Kopfzeile auf jeder Seite */
+.kopf{flex:0 0 auto;text-align:center;padding:0 12px;margin:0 0 40px}
+.kopf button{font:inherit;color:var(--blau);background:none;border:0;cursor:pointer;padding:0}
+.kopf .kopf-name{display:block;margin:0 auto 14px;font-family:"handschrift leon-kilian";font-size:clamp(30px,5vw,46px);letter-spacing:0}
+.kopf nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;font-size:14px}
+.kopf nav button:not(:last-child)::after{content:"/";display:inline-block;padding:0 12px;opacity:.5}
+.kopf nav button.hier span{border-bottom:1.5px solid var(--blau);padding-bottom:3px}
+#portfolio-overlay .kopf{margin:12px 0 16px}
+
+/* Werke-Banner über die ganze Seitenbreite */
+#werke-overlay .werke-banner{width:100vw;max-width:none;margin:0 0 32px calc(50% - 50vw)}
+
+/* Milchiger Papier-Hintergrund in allen Reitern */
+.overlay .window{background:linear-gradient(rgba(238,236,228,.4),rgba(238,236,228,.4)),url("papier.png") center / cover #f2f1ec}
+.overlay .titlebar{background:transparent}
+#kontakt-overlay .window-body{background-color:transparent!important}
+
+/* Fußzeile auf jeder Seite */
+.fuss{display:flex;flex-direction:column;align-items:center;flex:0 0 auto;margin-top:80px;padding:44px 12px 0;border-top:.5px solid var(--blau);text-align:center;font-size:14px;line-height:2;letter-spacing:.05em}
+.fuss p{margin:0 0 28px}
+.fuss a{text-underline-offset:6px}
+#portfolio-overlay .window-body{overflow-y:auto}
+#portfolio-overlay .portfolio-frame{flex:0 0 auto;height:75vh}
+#portfolio-overlay .fuss{padding-bottom:64px}
 </style>
 </head>
 
