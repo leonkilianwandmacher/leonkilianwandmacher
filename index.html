@@ -369,8 +369,8 @@ a{color:var(--blau)}
 /* Weicher Reiterwechsel: Fenster steht sofort, nur der Inhalt blendet ein */
 .overlay,.overlay.active{transition:none!important}
 .overlay .window:not(.minimizing){transform:none!important;transition:none!important}
-.overlay.active .window-body{animation:einblenden .3s ease both}
-@keyframes einblenden{from{opacity:0}to{opacity:1}}
+.overlay.active .window-body{animation:hochziehen .35s cubic-bezier(.22,.8,.25,1) both}
+@keyframes hochziehen{from{transform:translateY(45vh);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.overlay.active .window-body{animation:none}}
 </style>
 </head>
