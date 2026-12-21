@@ -324,7 +324,7 @@ a{color:var(--blau)}
 /* Video oben, so breit wie der Text */
 #about-overlay .about-video{width:100%;height:auto;max-height:none;margin:0 0 22px;border-radius:10px}
 
-/* Doodles links und rechts – weich in den Textbereich überblendet */
+
 @media (min-width:900px){
   #about-overlay .window-body,
   #kaufen-overlay .window-body,
@@ -358,27 +358,6 @@ a{color:var(--blau)}
     z-index:0;
   }
 
-  #about-overlay .window-body::before,
-  #kaufen-overlay .window-body::before,
-  #rooms-overlay .window-body::before,
-  #commissions-overlay .window-body::before,
-  #ordner-detail-overlay .window-body::before{
-    left:0;
-    background-image:url("doodle-links.png");
-    -webkit-mask-image:linear-gradient(to right,#000 0%,#000 55%,transparent 100%);
-    mask-image:linear-gradient(to right,#000 0%,#000 55%,transparent 100%);
-  }
-
-  #about-overlay .window-body::after,
-  #kaufen-overlay .window-body::after,
-  #rooms-overlay .window-body::after,
-  #commissions-overlay .window-body::after,
-  #ordner-detail-overlay .window-body::after{
-    right:0;
-    background-image:url("doodle-rechts.png");
-    -webkit-mask-image:linear-gradient(to left,#000 0%,#000 55%,transparent 100%);
-    mask-image:linear-gradient(to left,#000 0%,#000 55%,transparent 100%);
-  }
 
   #about-overlay .window-body > *,
   #kaufen-overlay .window-body > *,
