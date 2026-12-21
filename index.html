@@ -357,6 +357,14 @@ a{color:var(--blau)}
 .overlay .window{background:linear-gradient(rgba(238,236,228,.4),rgba(238,236,228,.4)),url("papier.png") center / cover #f2f1ec}
 .overlay .titlebar{background:transparent}
 #kontakt-overlay .window-body{background-color:transparent!important}
+
+/* Fußzeile auf jeder Seite */
+.fuss{display:flex;flex-direction:column;align-items:center;flex:0 0 auto;margin-top:80px;padding:44px 12px 0;border-top:.5px solid var(--blau);text-align:center;font-size:14px;line-height:2;letter-spacing:.05em}
+.fuss p{margin:0 0 28px}
+.fuss a{text-underline-offset:6px}
+#portfolio-overlay .window-body{overflow-y:auto}
+#portfolio-overlay .portfolio-frame{flex:0 0 auto;height:75vh}
+#portfolio-overlay .fuss{padding-bottom:64px}
 </style>
 </head>
 
@@ -541,6 +549,20 @@ schick mir deine songs, dein gefühl, deinen lieblingsmenschen. ich mach ein bil
   <div class="window">
     <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>rooms</span></div>
     <div class="window-body"><div class="werk-list" id="rooms-desktop"></div></div>
+  </div>
+</div>
+
+<!-- IMPRESSUM -->
+<div class="overlay" id="impressum-overlay">
+  <div class="window">
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>impressum</span></div>
+    <div class="window-body">
+      <h3 data-en="legal notice">impressum</h3>
+      <p data-en="information according to § 5 DDG">Angaben gemäß § 5 DDG</p>
+      <p>Leon-Kilian Wandmacher<br>Richard-Wagner-Straße 42<br>10585 Berlin<br>Germany</p>
+      <p data-en="contact">Kontakt</p>
+      <p><a href="mailto:leonkilianwandmacher@gmail.com">leonkilianwandmacher@gmail.com</a></p>
+    </div>
   </div>
 </div>
 
@@ -990,6 +1012,26 @@ if (location.hash) ausHash();
       openPopupById(b.dataset.ziel + "-overlay");
       adresseSetzen("#" + b.dataset.ziel);
     }));
+  });
+  textUebersetzen();
+})();
+</script>
+<script>
+/* Fußzeile: feine Linie + Kontakt in jedem Reiter */
+(function(){
+  document.querySelectorAll(".overlay .window-body").forEach(body => {
+    const fuss = document.createElement("footer");
+    fuss.className = "fuss";
+    fuss.innerHTML = `
+      <p>leon kilian wandmacher</p>
+      <p>making aesthetic out of not doing well</p>
+      <p data-en="contact for commissions and collaborations">kontakt für commissions und kollaborationen</p>
+      <p>★</p>
+      <a href="mailto:leonkilianwandmacher@gmail.com">email</a>
+      <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener">instagram</a>
+      <p></p>
+      <a href="#impressum">impressum</a>`;
+    body.appendChild(fuss);
   });
   textUebersetzen();
 })();
