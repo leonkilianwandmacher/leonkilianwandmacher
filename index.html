@@ -334,9 +334,26 @@ a{color:var(--blau)}
     background-image:url("doodle-links.png"),url("doodle-rechts.png");
     background-position:left top,right top;
     background-repeat:repeat-y;
-    background-size:calc((100% - 600px)/2) auto;
+    background-size:calc((100% - 680px)/2) auto;
   }
 }
+
+/* Ruhiges Layout: eine mittige Spalte */
+.overlay .window,.overlay .titlebar{background:#fff}
+.titlebar{border-bottom:0}
+.titlebar span{display:none}
+.overlay .window-body,#werke-overlay .window-body{padding:24px max(22px,calc((100% - 640px)/2)) 64px!important;line-height:2;letter-spacing:.05em}
+#portfolio-overlay .window-body{padding:0!important}
+.overlay:not(#portfolio-overlay) .window-body::before{content:"leon kilian wandmacher";display:block;font-family:"handschrift leon-kilian";font-size:clamp(30px,5vw,46px);line-height:1.2;letter-spacing:0;text-align:center;margin:0 0 40px}
+.window-body .subtext,#about-overlay .subtext,.com-text,.auftrag-feld p{font-size:15px;line-height:2.2;margin:0 0 32px}
+#about-overlay .subtext{max-width:none;padding:0;margin:32px 0 0}
+#about-overlay .about-video{width:100%;max-width:none;margin:0;border-radius:0}
+.auftrag-feld{border:0;padding:0}
+.auftrag-links{flex-direction:column;align-items:center;gap:6px;font-size:15px}
+.auftrag-links a,.kontakt-alt a{text-underline-offset:6px}
+#kontakt-overlay .window-body{background-color:#fff!important;background-image:none!important}
+.kontakt-card{background:none;box-shadow:none;padding:0}
+#commissions-form{border:0}
 </style>
 </head>
 
