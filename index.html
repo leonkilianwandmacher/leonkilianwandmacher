@@ -284,6 +284,20 @@ a{color:var(--blau)}
   .window-body,.werke-top{scroll-behavior:auto}
   .window,.overlay{transition:none}
 }
+.menu h2:nth-child(5){--farbe:#D6C3DA}
+#commissions-overlay .window{width:min(560px,92vw)}
+#commissions-overlay .window-body{padding:26px 22px}
+.com-titel{font-family:"handschrift leon-kilian";font-weight:normal;font-size:clamp(30px,6vw,46px);line-height:1.15;margin:4px 0 24px;transform:rotate(-3deg);text-align:center}
+.com-text{font-size:14px;line-height:1.7;margin:0 0 16px}
+#commissions-form{margin-top:22px;padding-top:22px;border-top:1px solid var(--linie)}
+#commissions-form label{display:block;font-size:12px;letter-spacing:.08em}
+#commissions-form input,#commissions-form textarea{width:100%;border:0;border-bottom:1px solid var(--blau);border-radius:0;background:transparent;color:var(--blau);font:inherit;font-size:16px;padding:10px 0 6px;margin-bottom:22px;resize:vertical}
+#commissions-form input:focus,#commissions-form textarea:focus{outline:0;border-bottom-width:2px}
+#commissions-form ::placeholder{color:var(--blau);opacity:.45}
+.com-senden{font:inherit;font-size:13px;letter-spacing:.1em;color:var(--blau);background:transparent;border:1px solid var(--blau);padding:14px 30px;cursor:pointer}
+.com-senden:hover,.com-senden:focus-visible{background:var(--blau);color:var(--papier)}
+.com-gruss{font-family:"handschrift leon-kilian";font-size:22px;margin:30px 0 0}
+
 </style>
 </head>
 
@@ -305,6 +319,7 @@ a{color:var(--blau)}
       <h2 data-popup="werke-overlay" data-en="works">werke</h2>
       <h2 data-popup="kaufen-overlay" data-en="how to buy art">wie kaufe ich kunst</h2>
       <h2 data-popup="rooms-overlay">rooms</h2>
+      <h2 data-popup="commissions-overlay">commissions</h2>
     </div>
     <p class="insta">Instagram: <a href="https://www.instagram.com/leeonkilian/" target="_blank" rel="noopener">@leeonkilian</a></p>
   </div>
@@ -422,6 +437,33 @@ a{color:var(--blau)}
     <div class="window-body">
       <iframe class="portfolio-frame" data-src="Portfolio Leeonkilian.pdf" title="portfolio"></iframe>
       <p class="portfolio-alt"><a href="Portfolio Leeonkilian.pdf" target="_blank" rel="noopener" data-en="open portfolio as pdf">portfolio als pdf öffnen</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- COMMISSIONS -->
+<div class="overlay" id="commissions-overlay">
+  <div class="window">
+    <div class="titlebar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><span>commissions</span></div>
+    <div class="window-body">
+      <h3 class="com-titel" data-en="your story<br>on my canvas">deine geschichte<br>auf meiner leinwand</h3>
+      <p class="com-text" data-en="a memory, a person, a feeling you can't quite put into words: tell me about it and i'll paint it for you. or for someone you want to give it to.">eine erinnerung, ein mensch, ein gefühl, für das dir die worte fehlen: erzähl mir davon und ich male es für dich. oder für jemanden, dem du es schenken willst.</p>
+      <p class="com-text" data-en="a commission is never a copy. it's a new piece, made only for you.">eine auftragsarbeit ist nie eine kopie. es ist ein neues bild, nur für dich.</p>
+
+      <form id="commissions-form">
+        <label for="com-name" data-en="your name *">dein name *</label>
+        <input id="com-name" required autocomplete="name">
+        <label for="com-mail" data-en="your email *">deine email *</label>
+        <input id="com-mail" type="email" required autocomplete="email">
+        <label for="com-land" data-en="your country *">dein land *</label>
+        <input id="com-land" required placeholder="damit ich weiß, wohin dein bild reist" data-ph-en="so i know where your piece will travel">
+        <label for="com-idee" data-en="your idea (optional)">deine idee (optional)</label>
+        <textarea id="com-idee" rows="2" placeholder="die worte, das gefühl, die erinnerung für deine leinwand" data-ph-en="the words, the feeling, the memory you want on the canvas"></textarea>
+        <label for="com-mass" data-en="size (optional)">maße (optional)</label>
+        <input id="com-mass" placeholder="z. b. 90 x 120 cm, oder noch unsicher" data-ph-en="e.g. 90 x 120 cm, or not sure yet">
+        <button type="submit" class="com-senden" data-en="send my request">anfrage senden</button>
+      </form>
+      <p class="com-gruss">&lt;3<br>leon-kilian</p>
     </div>
   </div>
 </div>
@@ -816,5 +858,25 @@ textUebersetzen();
 
 if (location.hash) ausHash();
 </script>
+<script>
+(function(){
+  const form = document.getElementById("commissions-form");
+  const felder = form.querySelectorAll("[data-ph-en]");
+  felder.forEach(f => f.dataset.phDe = f.placeholder);
+  const platzhalter = () => felder.forEach(f => f.placeholder = sprache === "en" ? f.dataset.phEn : f.dataset.phDe);
+  document.querySelectorAll(".lang-switch button").forEach(b => b.addEventListener("click", platzhalter));
+  platzhalter();
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const w = id => document.getElementById(id).value;
+    const text = "name: " + w("com-name") + "\nemail: " + w("com-mail") + "\nland: " + w("com-land") +
+      "\nmaße: " + (w("com-mass") || "offen") + "\n\nidee:\n" + (w("com-idee") || "offen");
+    location.href = "mailto:leonkilianwandmacher@gmail.com?subject=" +
+      encodeURIComponent("auftragsarbeit von " + w("com-name")) + "&body=" + encodeURIComponent(text);
+  });
+})();
+</script>
+
 </body>
 </html>
