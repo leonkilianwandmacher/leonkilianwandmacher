@@ -13,7 +13,7 @@
 @font-face{font-family:"schrift website";src:url("JosefinSans-Bold.ttf") format("truetype");font-weight:100;font-display:swap}
 @font-face{font-family:"bold font";src:url("fontbold.ttf");font-display:swap}
 
-:root{--blau:#0021ff;--papier:#f7f8f2;--linie:rgba(0,33,255,.28)}
+:root{--text:#8c8c92;--blau:#0021ff;--papier:#f7f8f2;--linie:rgba(0,33,255,.28)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--papier);color:var(--blau);font-family:"schrift website",sans-serif;overflow-x:hidden}
 a{color:var(--blau)}
@@ -372,6 +372,13 @@ a{color:var(--blau)}
 .overlay.active .window-body{animation:hochziehen .35s cubic-bezier(.22,.8,.25,1) both}
 @keyframes hochziehen{from{transform:translateY(45vh);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.overlay.active .window-body{animation:none}}
+
+/* Fließtext dunkel, damit er sich vom Blau der Reiter abhebt */
+.overlay .window-body{color:var(--text)}
+.overlay .window-body a{color:var(--text)}
+.overlay .window-body input,.overlay .window-body textarea{color:var(--text)}
+#commissions-form ::placeholder,.kontakt-field input::placeholder{color:var(--text)}
+.kopf button,.kopf-name{color:var(--blau)}
 </style>
 </head>
 
@@ -1062,7 +1069,7 @@ if (location.hash) ausHash();
     const fuss = document.createElement("footer");
     fuss.className = "fuss";
     fuss.innerHTML = `
-      <p>leon kilian wandmacher</p>
+      <p>leon-kilian wandmacher</p>
       <p>making aesthetic out of not doing well</p>
       <p data-en="contact for commissions and collaborations">kontakt für commissions und kollaborationen</p>
       <p>★</p>
